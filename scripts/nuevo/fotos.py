@@ -1,0 +1,79 @@
+# Derivadas ligeras (WebP) de las fotos que usa el diseño nuevo.
+# uso: python3 -I fotos.py DOCS SALIDA
+import sys,os
+from PIL import Image,ImageOps
+D,OUT=sys.argv[1],sys.argv[2]
+U='wp-content/uploads/'
+# nombre: (origen, ancho, alto, foco_x, foco_y)   foco = punto que debe quedar centrado (0..1)
+F={
+ 'portada-terapias':  (U+'2025/06/IMG_3822filter.jpg',860,1075,.40,.5),
+ 'portada-coworking': (U+'2025/05/landing02.jpg',860,1075,.33,.5),
+ 'practica-psicologia':(U+'2023/12/Home_Psicologia-485x367-1.png',580,725,.42,.5),
+ 'practica-nutricion': (U+'2023/12/Nut1r.jpg',580,725,.5,.5),
+ 'practica-somatica':  (U+'2023/12/DescargaPsicoCorporal_600.jpg',580,725,.5,.5),
+ 'practica-mindfulness':(U+'2024/04/Mindfulness_Thumb.jpg',580,725,.6,.5),
+ 'practica-yoga':      (U+'2023/12/yoga_66444438_430805184186950_5591972229270689879_n.jpg',580,725,.3,.5),
+ 'practica-sonoterapia':(U+'2023/12/pexels-mauro-savoca-7531292-scaled.jpg',580,725,.5,.45),
+ 'practica-meditacion':(U+'2023/12/Home_Meditacion-485x367-1.png',580,725,.32,.5),
+ 'practica-masaje':    (U+'2023/11/Group-18.png',580,725,.5,.5),
+ 'retrato-manuel-lameiro':(U+'2024/02/Perfiles-03_500px.png',320,320,.5,.5),
+ 'retrato-lucia-martinez':(U+'2024/02/Perfiles-02_500px.png',320,320,.5,.5),
+ 'retrato-barbara-carbajal':(U+'2026/02/Barbara-Carbajal-4.jpg',320,320,.5,.5),
+ 'retrato-ana-andrade':(U+'2026/06/Ana-Andrade-perfil.png',320,320,.5,.5),
+ 'retrato-roberto-linares':(U+'2024/11/Perfiles-08_500px.jpg',320,320,.5,.5),
+ 'retrato-hayat-lanouar':(U+'2024/02/Perfiles-05_500px.png',320,320,.5,.5),
+ 'retrato-maria-nunez':(U+'2024/02/Perfiles-01_500px.png',320,320,.5,.5),
+ 'retrato-rocio-quinteiro':('perfiles/img/rocio-quinteiro-cara.webp',320,320,.5,.5),
+ 'retrato-elisabet-ros':('perfiles/img/elisabet-ros-cara.webp',320,320,.5,.5),
+ 'retrato-mari-alves':('perfiles/img/mari-alves-cara.webp',320,320,.5,.5),
+ 'lampara-de-sal':     (U+'2025/06/SalaUmbral-03-1.jpg',600,750,.62,.5),
+ 'sala-esencia':       (U+'2025/06/SalaEsencia-04-1.jpg',1000,750,.5,.5),
+ 'sala-esencia-2':     (U+'2025/06/SalaEsencia-05-1.jpg',1000,750,.5,.5),
+ 'sala-umbral':        (U+'2025/06/SalaUmbral-01-1.jpg',1000,750,.5,.5),
+ 'sala-umbral-2':      (U+'2025/06/SalaUmbral-02-1.jpg',1000,750,.5,.5),
+ 'sala-amanecer':      (U+'2025/06/SalaAmanecer-04-1.jpg',1000,750,.5,.5),
+ 'sala-nido':          (U+'2025/06/SalaNido-03-1.jpg',1000,750,.5,.5),
+ 'sala-nido-2':        (U+'2025/06/SalaNido-02-1.jpg',1000,750,.5,.5),
+ 'sala-eter':          (U+'2025/06/SalaEter-02-1.jpg',1000,750,.5,.5),
+ 'pasillo':            (U+'2025/06/Otros-01-1.jpg',1000,750,.5,.5),
+ 'pasillo-arco':       (U+'2025/06/Otros-01-1.jpg',600,750,.52,.5),
+}
+
+# --- Salas: las cinco puertas de la portada y todas las fotos de cada sala (en el orden de la web anterior)
+F.update({
+ 'puerta-esencia':  (U+'2025/06/SalaEsencia-04-1.jpg',480,640,.42,.5),
+ 'puerta-umbral':   (U+'2025/06/SalaUmbral-01-1.jpg',480,640,.55,.5),
+ 'puerta-amanecer': (U+'2025/06/SalaAmanecer-04-1.jpg',480,640,.38,.5),
+ 'puerta-nido':     (U+'2025/06/SalaNido-03-1.jpg',480,640,.45,.5),
+ 'puerta-eter':     (U+'2025/06/SalaEter-02-1.jpg',480,640,.62,.5),
+ 'libelula-arco':   (U+'2025/01/Teots_Slide04-Libelula.jpg',600,750,.86,.5),
+})
+SALAS={'esencia':['SalaEsencia-01-1','SalaEsencia-02-1','SalaEsencia-03-1','SalaEsencia-04-1','SalaEsencia-05-1','SalaAmanecer-06-2'],
+       'umbral':['SalaUmbral-01-1','SalaUmbral-02-1','SalaUmbral-03-1'],
+       'amanecer':['SalaAmanecer-01-1','SalaAmanecer-02-1','SalaAmanecer-03-1','SalaAmanecer-04-1','SalaAmanecer-05-1','SalaAmanecer-06-1'],
+       'nido':['SalaNido-01-1','SalaNido-02-1','SalaNido-03-1','SalaNido-04-1'],
+       'eter':['SalaEter-02-1','SalaEter-01-1']}
+for sala,fotos in SALAS.items():
+    for i,f in enumerate(fotos,1): F[f'{sala}-{i}']=(U+'2025/06/'+f+'.jpg',1000,750,.5,.5)
+# --- Perfil de Manuel Lameiro
+F.update({
+ 'manuel-lameiro-retrato':   (U+'elementor/thumbs/Mannu-Perfil_01-r5dc19ik39ysxbueh16rcioysz4muydaenwq1ozs7s.png',860,1075,.5,.5),
+ 'manuel-lameiro-meditando': (U+'2023/04/Mannu-Perfil_02.png',532,665,.5,.55),
+ 'manuel-lameiro-fondo':     (U+'2024/02/andreas-haslinger-sJSu5qKXUKk-unsplash.jpg',1600,900,.5,.5),
+ 'manuel-lameiro-psicologia':(U+'elementor/thumbs/cristian-escobar-abkEAOjnY0s-unsplash-r5dc1agaytk6z4gaq16ndarlbxtpcz8ofai0w6kgbk.jpg',600,400,.5,.5),
+ 'manuel-lameiro-descarga':  (U+'2023/04/Home_Descarga-485x365-1.png',485,365,.5,.5),
+ 'manuel-lameiro-eneagrama': (U+'2023/09/Eneagrama_LogoTeots-01.png',600,600,.5,.5),
+})
+tot=0
+for name,(src,w,h,fx,fy) in F.items():
+    im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')
+    fondo=Image.new('RGBA',im.size,(255,255,255,255)); fondo.alpha_composite(im); im=fondo.convert('RGB')   # lo transparente, sobre blanco
+    W,H=im.size; r=w/h
+    if W/H>r: cw,ch=int(round(H*r)),H
+    else: cw,ch=W,int(round(W/r))
+    x=min(max(0,int(round(fx*W-cw/2))),W-cw); y=min(max(0,int(round(fy*H-ch/2))),H-ch)
+    im=im.crop((x,y,x+cw,y+ch))
+    if cw>w: im=im.resize((w,h),Image.LANCZOS)
+    p=os.path.join(OUT,name+'.webp'); im.save(p,'WEBP',quality=82,method=6); tot+=os.path.getsize(p)
+    print(f'{name:28s} {im.size[0]}x{im.size[1]} {os.path.getsize(p)//1024:4d} KB')
+print('total',tot//1024,'KB')
