@@ -1,6 +1,6 @@
 /* ==========================================================================
    ESPACIO TEOTS · hoja de estilo común (noviembre 2026)
-   La usan las páginas nuevas (Terapias, Coworking). Guía: DISENO.md, en la raíz del repositorio.
+   La usan las páginas nuevas (Terapias, Coworking, Salas, perfiles, Tarifas). Guía: DISENO.md, en la raíz del repositorio.
 
    Los colores salen del propio centro:
      cal      paredes blancas            fondo de la página
@@ -339,6 +339,37 @@ a.sala__foto:hover img{transform:scale(1.04)}
 .volver{margin-top:clamp(2.5rem,5vw,4rem);text-align:center}
 
 /* ==========================================================================
+   Tarifas (/coworking/tarifas/)
+   Sin tablas: dos precios de partida y el resto se habla según el proyecto.
+   ========================================================================== */
+.menu a[aria-current="page"]::after{transform:scaleX(1)}
+.portada__precios{margin:1.6rem 0 0;font:340 clamp(1.45rem,1.15rem + 1.25vw,2.05rem)/1.3 var(--serif);letter-spacing:-.008em}
+.portada .portada__precios + .entrada{margin-top:1.1rem}
+/* De una sesión suelta a la sala entera: los dos precios en los extremos y, en medio, lo demás */
+.tramos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);border-top:1px solid var(--yute)}
+.tramo{padding:clamp(1.75rem,3vw,2.5rem) clamp(1.25rem,3vw,2.75rem) .25rem;border-left:1px solid var(--yute)}
+.tramo:first-child{padding-left:0;border-left:0}
+.tramo:last-child{padding-right:0}
+.tramo__desde{margin:1.6rem 0 0;color:var(--marron);font-weight:500;line-height:1.2}
+.tramo__precio{margin:.2rem 0 1.25rem;font:340 clamp(3.6rem,2.3rem + 4.4vw,5.75rem)/1 var(--serif);letter-spacing:-.03em}
+.tramo__precio span{font:500 1rem/1.2 var(--sans);letter-spacing:0;color:var(--marron);white-space:nowrap}
+.tramo > p:last-child{color:var(--marron);font-size:1rem;line-height:1.5;max-width:22em}
+.tramo > p.tramo__nota{max-width:none;margin:0;padding-top:.9rem;border-top:1px solid var(--lino-2);color:var(--tinta);font-weight:600}
+.modos{margin-top:.9rem}
+.modos li{padding:.8rem 0;border-top:1px solid var(--lino-2);color:var(--marron);font-size:1rem;line-height:1.45}
+.modos li:first-child{border-top:0}
+.modos strong{display:block;color:var(--tinta);font:400 1.25rem/1.25 var(--serif)}
+.partes--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.partes--tres p{color:var(--marron)}
+.puertas--tarifas{margin-top:0}
+.puerta__que{display:block;margin-top:.35rem;color:var(--marron);font-size:.98rem;line-height:1.45}
+.aparte{margin-top:clamp(2.25rem,4vw,3.25rem);padding-top:1.5rem;border-top:1px solid var(--lino-2);color:var(--marron)}
+.aparte .enlace{margin-left:.5rem;color:var(--tinta);white-space:nowrap}
+.opinion--suelta{padding:1.75rem 0 0;border-top:0}
+.opinion--suelta figcaption a{margin-left:.75rem;font-weight:500}
+.contacto__datos--dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ==========================================================================
    Pantallas medianas y pequeñas
    ========================================================================== */
 @media (max-width:64rem){
@@ -416,6 +447,26 @@ a.sala__foto:hover img{transform:scale(1.04)}
   .puertas::-webkit-scrollbar{display:none}
   .puertas li{flex:0 0 40%;scroll-snap-align:start}
   .pase img{flex-basis:88%;width:88%}
+}
+/* Tarifas en pantallas medianas y pequeñas: primero los dos precios, después lo de en medio */
+@media (max-width:64rem){
+  .tramos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tramo:last-child{padding-right:0}
+  .tramo--medio{order:3;grid-column:1/-1;margin-top:2.25rem;padding-left:0;border-left:0;border-top:1px solid var(--yute)}
+  .modos{columns:2;column-gap:clamp(1.5rem,5vw,3.5rem)}
+  .modos li{break-inside:avoid}
+  .modos li:first-child{border-top:1px solid var(--lino-2)}
+  .contacto__datos--dos > :first-child{grid-column:auto}
+}
+@media (max-width:40rem){
+  .tramos{grid-template-columns:minmax(0,1fr);border-top:0}
+  .tramo,.tramo:first-child,.tramo:last-child{padding:1.75rem 0 1.6rem;border-left:0;border-top:1px solid var(--yute)}
+  .tramo--medio{margin-top:0}
+  .tramo__desde{margin-top:1.1rem}
+  .modos{columns:1}
+  .modos li:first-child{border-top:0}
+  .puertas--tarifas li{flex-basis:58%}
+  .aparte .enlace{display:block;margin:.5rem 0 0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

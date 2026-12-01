@@ -21,8 +21,8 @@ Copia **calcada** de espacioteots.org (26/10/2026): es la web original de WordPr
 - `scripts/calcada/test.cjs`: abre todas las páginas con Playwright y lista los archivos que faltan; `extra.txt` son los archivos que Elementor carga a demanda.
 - `scripts/` y `contenido/` (resto): herramientas de la primera copia (reconstruida), ya sustituida. Se conservan como referencia.
 
-## Páginas rehechas a mano (noviembre de 2026)
+## Páginas rehechas a mano (noviembre y diciembre de 2026)
 
-`/terapias/`, `/coworking/`, `/salas/` y `/manuel-lameiro/` ya no son la copia de WordPress: están escritas a mano
+`/terapias/`, `/coworking/`, `/coworking/tarifas/`, `/salas/` y `/manuel-lameiro/` ya no son la copia de WordPress: están escritas a mano
 con una hoja de estilo común (`docs/diseno/`). Antes de tocarlas o de rehacer otra
 página, leer `DISENO.md`. El resto de la web sigue siendo la copia calcada.

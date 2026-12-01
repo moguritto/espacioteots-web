@@ -1,6 +1,6 @@
 # Diseño nuevo de espacioteots.org
 
-Estado a 27 de noviembre de 2026. Lo lee cualquier IA o persona antes de tocar una página nueva.
+Estado a 1 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar una página nueva.
 
 ## Qué hay
 
@@ -10,7 +10,7 @@ Estado a 27 de noviembre de 2026. Lo lee cualquier IA o persona antes de tocar u
 | Comportamiento común (filtro de ciudad, perfiles apagados, fechas, mapa, pases de fotos) | `docs/diseno/teots.js` |
 | Tipografías alojadas aquí: Fraunces (títulos) e Instrument Sans (texto), licencia OFL | `docs/diseno/letras/` |
 | Fotos ligeras en WebP, sacadas de `wp-content/uploads` | `docs/diseno/fotos/` |
-| Páginas ya rehechas a mano | `docs/terapias/`, `docs/coworking/`, `docs/salas/`, `docs/manuel-lameiro/` |
+| Páginas ya rehechas a mano | `docs/terapias/`, `docs/coworking/`, `docs/coworking/tarifas/`, `docs/salas/`, `docs/manuel-lameiro/` |
 | Herramientas para rehacer las demás | `scripts/nuevo/` |
 
 El resto de la web sigue siendo la copia de WordPress (Elementor). Las dos conviven: mismas direcciones, mismas anclas.
@@ -32,6 +32,7 @@ Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (e
 - Anclas de Terapias: `servicios`, `profesionales`, `equipo`, `actividades`, `eventos`, `salas`, `contacto`, `ubicacion`, `parking`. Con `#coruna` el filtro abre en A Coruña.
 - Anclas de Coworking: `espacio`, `ventajas`, `tarifas`, `salas`, `nuestroespacio`, `beneficios`, `referencias`, `equipo`, `contacto`, `ubicacion`, `parking`.
 - Anclas de Salas: `esencia`, `umbral`, `amanecer`, `nido`, `eter`, `contacto`.
+- Anclas de Tarifas: `formas`, `proyecto`, `salas`, `incluido`, `contacto`, `ubicacion`.
 - `data-perfil="slug"` en la tarjeta y en los enlaces de cada profesional: `perfiles/activos.js` los oculta si el perfil está en `false`.
 - En cada perfil, las dos líneas `<script>` del principio del `<head>`: si el perfil está en `false`, enseñan la página 404.
 - `data-ciudad="lugo"`, `"coruna"` o `"lugo coruna"` en cada tarjeta de Profesionales.
@@ -43,6 +44,7 @@ Comunes: `cabecera` · `portada` con `arco` y `amanecer` · `seccion` (+ `--lino
 Terapias: `practicas`/`practica` · `filtro-ciudad` · `equipo`/`persona` · `cita` · `mosaico`.
 Coworking: `ventajas` · `planes`/`plan` · `salas`/`sala` · `comparativa` · `opiniones`/`opinion` · `duo`.
 Salas: `portada--salas` con `puertas`/`puerta` · `estancia` (+ `--inversa`) · `pase-caja` > `pase` · `rasgos`.
+Tarifas: `portada__precios` · `tramos`/`tramo` (+ `--medio`) con `tramo__desde`, `tramo__precio`, `tramo__nota` · `modos` · `partes--tres` · `puertas--tarifas` con `puerta__que` · `aparte` · `opinion--suelta` · `contacto__datos--dos`.
 Perfiles: `portada--perfil` · `perfil__que` · `frase` · `par` (+ `--inversa`, `--arriba`) · `partes` · `partida` · `puntos` · `destacado` · `credenciales` · `sedes` · `relacionados`/`relacionado` · `volver`.
 
 ## El molde de perfil
@@ -76,7 +78,7 @@ Terapias y Coworking
 - «Puedes ser tú › Contáctanos» lleva al contacto de Coworking, que es donde hay teléfono y correo.
 - El calendario EventON (en inglés) pasa a ser un bloque «Meditación. Jueves, de 19:00 a 20:00» con las cuatro fechas siguientes.
 - El mapa de Google se carga al pulsar «Ver el mapa». Ninguna página nueva llama a terceros al abrirse.
-- Coworking: una sola versión de precios para todos los tamaños (antes escritorio no mostraba precios, tableta decía 299 € y móvil 199 €). Se dejó 299 €, que es lo que dice también la página de A Coruña. **Pendiente de que Mannu confirme.**
+- Coworking: una sola versión de precios para todos los tamaños (antes escritorio no mostraba precios, tableta decía 299 € y móvil 199 €). Se dejó 299 €, que es lo que decía también la página de A Coruña. Mannu lo corrigió el 1-12-2026: «desde 169 €» (ver Tarifas, más abajo).
 - Coworking: fuera los emojis de la tabla; corregido «la introspección y la conexión interior».
 - No se muestra lo que en Elementor estaba oculto en todos los tamaños: horario, «Coaching emocional», «Únete a nosotros».
 
@@ -90,12 +92,23 @@ Perfil de Manuel Lameiro
 - Las direcciones de Lugo y A Coruña pasan al bloque «Agenda una cita», con enlace a Google Maps en vez de dos mapas incrustados.
 - Título de la pestaña: «Manuel Lameiro | Psicología Humanista y Transpersonal | Espacio Teots».
 
+Tarifas (1-12-2026, encargo de Mannu)
+- Lo que pidió: quitar todas las tablas, dejar solo sus dos precios («desde 169 € la sala, según cuál» y «sesiones sueltas desde 9 €»), decir que se alquila por mañanas, tardes, días sueltos, etc., y que el precio se fija según el proyecto de cada persona (quien empieza puede necesitar descuento: «es cosa de hablarlo»). También un enlace a precios en la página de inicio.
+- `docs/coworking/tarifas/` está rehecha a mano. Ya no hay tablas, ni precios con y sin IVA, ni la promoción del 40 % (su plazo de activación había acabado el 19-9-2025). La copia de Elementor queda en el historial de git (commit e757711).
+- «169 €» se ha escrito como precio **al mes** de la sala completa, porque sustituye al «desde 299 € / mes» que Mannu dio por malo. **Sin confirmar con él que sea al mes**, y no se dice si lleva IVA.
+- Se conservan de la página anterior las franjas (mañana de 8:00 a 15:00, tarde de 15:00 a 22:00, día de 8:00 a 22:00) y las formas de alquilar, sin sus nombres comerciales («Tarifa Abierta», «Bono Teots», «Abono», «Membresía»). No se ha copiado la validez de los bonos (10 h, 3 meses; 25 h, 4 meses).
+- Las frases de las salas salen de Coworking y de Salas. «Pláticas» pasa a «charlas» en esta página.
+- El botón de WhatsApp de esta página abre el chat con un saludo ya escrito (`wa.me/34644632663?text=…`). Los demás enlaces de WhatsApp siguen como estaban.
+- La página enlaza la hoja de estilo como `teots.css?v=2` para que nadie la vea con la hoja antigua guardada en el navegador. Si se vuelven a tocar sus estilos, subir el número.
+- Coworking de Lugo: «Desde 299 € / mes» pasa a «Desde 169 € / mes». Los otros «desde» (59, 45, 7 €/hora, 89) no se han tocado.
+- A Coruña (copia de Elementor): «Desde 299€ / mes» pasa a «Desde 169€ / mes» en sus cinco variantes. Ojo: la tarjeta «Sala completa» solo se ve en tableta; en ordenador y en móvil está oculta.
+- Inicio (copia de Elementor): añadido a mano el enlace «TARIFAS DE ALQUILER DE SALAS» bajo «LUGO | A CORUÑA | ONLINE», en la versión de móvil y en la de ordenador (clase `teots-tarifas`). Si se regenera `docs/` con `scripts/calcada/build.py`, este enlace y el cambio de A Coruña se pierden.
+
 ## Pendiente
 
-- Publicar: los cambios están preparados pero **no subidos** (la sesión del 27-11 no tenía permiso de escritura en el repositorio).
+- Mannu tiene que decir: si «169 €» y «9 €» llevan IVA; si en A Coruña la tarjeta «Sala completa» se enseña en todos los tamaños o se quita; y si los otros «desde» de las portadas (59, 45, 7 €/hora, 89) se quedan.
 - Sala Amanecer: «dos áreas separadas por un blindaje». Parece una errata (¿biombo?).
 - Sala Nido y Sala Éter comparten descripción en Coworking («Perfecta para pláticas y entrevistas»).
-- Los «desde» de Coworking no cuadran con la tabla de `coworking/tarifas/`.
 - `../#contacto` (pie, «Lugo | A Coruña | Online») apunta a un ancla que la portada no tiene.
 - El perfil de Manuel enlaza a una descarga de Google Drive del libro «Un puente a la realidad»: ya salía en la auditoría del 9-11.
-- Siguientes páginas, por orden: los otros nueve perfiles, portada, tarifas, A Coruña, textos legales.
+- Siguientes páginas, por orden: los otros nueve perfiles, portada, A Coruña, textos legales.
