@@ -100,13 +100,18 @@ Tarifas (1-12-2026, encargo de Mannu)
 - Las frases de las salas salen de Coworking y de Salas. «Pláticas» pasa a «charlas» en esta página.
 - El botón de WhatsApp de esta página abre el chat con un saludo ya escrito (`wa.me/34644632663?text=…`). Los demás enlaces de WhatsApp siguen como estaban.
 - La página enlaza la hoja de estilo como `teots.css?v=2` para que nadie la vea con la hoja antigua guardada en el navegador. Si se vuelven a tocar sus estilos, subir el número.
-- Coworking de Lugo: «Desde 299 € / mes» pasa a «Desde 169 € / mes». Los otros «desde» (59, 45, 7 €/hora, 89) no se han tocado.
+- Coworking de Lugo: «Desde 299 € / mes» pasa a «Desde 169 € / mes».
+- (1-12-2026, segunda vuelta) Mannu no quiere más precios que confundan: en Coworking de Lugo y en A Coruña se quitan los otros «desde» (59 €, 45 €, 7 €/hora y 89 €). Solo quedan «desde 169 € / mes» y «sesiones sueltas: desde 9 €» («horas sueltas» pasa a «sesiones sueltas», como dice él). Donde había cifras ahora hay ejemplos de uso: «un día al mes, dos mañanas a la semana o tu tarde fija», «a más horas, mejor precio», «días sueltos y fines de semana».
+- El botón «Ver tarifas completas» pasa a «Ver tarifas» en Coworking, A Coruña y Salas: la página ya no es una lista completa de precios.
+- Tarifas: la columna central son ahora ejemplos (un día al mes, dos mañanas a la semana, los jueves por la tarde, un fin de semana, un bono de horas) y la portada dice que el alquiler se adapta al uso. Las franjas (8:00 a 15:00, 15:00 a 22:00, 8:00 a 22:00) siguen dentro de los ejemplos.
+- Fuera del alquiler siguen precios de terapia, que no se han tocado: `tarifas-2026-manuel/` (sesiones de Manuel; no la enlaza ninguna página, pero está en `sitemap.xml`) y el perfil de Hayat Lanouar (35, 70 y 50 €).
 - A Coruña (copia de Elementor): «Desde 299€ / mes» pasa a «Desde 169€ / mes» en sus cinco variantes. Ojo: la tarjeta «Sala completa» solo se ve en tableta; en ordenador y en móvil está oculta.
 - Inicio (copia de Elementor): añadido a mano el enlace «TARIFAS DE ALQUILER DE SALAS» bajo «LUGO | A CORUÑA | ONLINE», en la versión de móvil y en la de ordenador (clase `teots-tarifas`). Si se regenera `docs/` con `scripts/calcada/build.py`, este enlace y el cambio de A Coruña se pierden.
 
 ## Pendiente
 
-- Mannu tiene que decir: si «169 €» y «9 €» llevan IVA; si en A Coruña la tarjeta «Sala completa» se enseña en todos los tamaños o se quita; y si los otros «desde» de las portadas (59, 45, 7 €/hora, 89) se quedan.
+- Mannu tiene que decir: si «169 €» y «9 €» llevan IVA, y si en A Coruña la tarjeta «Sala completa» (169 €) se enseña en todos los tamaños o se quita (hoy solo se ve en tableta).
+- Logo: Mannu quiere «COWORKING» en lugar de «RENT» en toda la web (`wp-content/uploads/2025/06/Logo_Rent-Marron.png` y sus textos alternativos «Espacio Teots Rent»). Aplazado por él el 1-12-2026.
 - Sala Amanecer: «dos áreas separadas por un blindaje». Parece una errata (¿biombo?).
 - Sala Nido y Sala Éter comparten descripción en Coworking («Perfecta para pláticas y entrevistas»).
 - `../#contacto` (pie, «Lugo | A Coruña | Online») apunta a un ancla que la portada no tiene.
