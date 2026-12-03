@@ -1,6 +1,6 @@
 # Diseño nuevo de espacioteots.org
 
-Estado a 1 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar una página nueva.
+Estado a 3 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar una página nueva.
 
 ## Qué hay
 
@@ -10,7 +10,7 @@ Estado a 1 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar un
 | Comportamiento común (filtro de ciudad, perfiles apagados, fechas, mapa, pases de fotos) | `docs/diseno/teots.js` |
 | Tipografías alojadas aquí: Fraunces (títulos) e Instrument Sans (texto), licencia OFL | `docs/diseno/letras/` |
 | Fotos ligeras en WebP, sacadas de `wp-content/uploads` | `docs/diseno/fotos/` |
-| Páginas ya rehechas a mano | `docs/terapias/`, `docs/coworking/`, `docs/coworking/tarifas/`, `docs/salas/`, `docs/manuel-lameiro/` |
+| Páginas ya rehechas a mano | `docs/terapias/`, `docs/coworking/`, `docs/coworking/tarifas/`, `docs/salas/`, `docs/manuel-lameiro/`, `docs/mari-alves/` |
 | Herramientas para rehacer las demás | `scripts/nuevo/` |
 
 El resto de la web sigue siendo la copia de WordPress (Elementor). Las dos conviven: mismas direcciones, mismas anclas.
@@ -108,6 +108,16 @@ Tarifas (1-12-2026, encargo de Mannu)
 - A Coruña (copia de Elementor): «Desde 299€ / mes» pasa a «Desde 169€ / mes» en sus cinco variantes. Ojo: la tarjeta «Sala completa» solo se ve en tableta; en ordenador y en móvil está oculta.
 - Inicio (copia de Elementor): añadido a mano el enlace «TARIFAS DE ALQUILER DE SALAS» bajo «LUGO | A CORUÑA | ONLINE», en la versión de móvil y en la de ordenador (clase `teots-tarifas`). Si se regenera `docs/` con `scripts/calcada/build.py`, este enlace y el cambio de A Coruña se pierden.
 
+Perfil de Mari Alves (3-12-2026, encargo de Mannu: «lee ese audio y mensajes y rehaz su perfil web»)
+- Rehecho con el molde. Fuentes: lo que Mari mandó por WhatsApp el 9-11-2026 (un texto, su teléfono y una nota de voz) y el texto que ya estaba publicado desde el 9-11 (en clave de bienestar, sin lenguaje sanitario).
+- Nuevo bloque «Quién es», sin foto (solo hay un retrato y ya va en el arco): masaje relajante desde 2022 (ella dijo «desde hace 4 años») y experiencia en cruceros de compañías como MSC y Royal Caribbean. Su edad no se pone.
+- Teléfono: 641 01 21 70, el que ella dio como su móvil. El WhatsApp sigue en 611 37 28 58, el número con el que escribe, hasta que confirme si el nuevo también tiene WhatsApp. En su tarjeta de Terapias solo cambia el enlace de llamar.
+- Sin Instagram: en la nota de voz explica que el que tiene no es de masaje y que abrirá otro para Lugo; lo mandará.
+- La entrada y el primer párrafo del perfil anterior se juntan en uno para no repetir «maniobras suaves, rítmicas y progresivas». La frase de la foto del lago va sin autor: no es una cita.
+- Sin los bloques 4 (cómo trabaja: cabe en el 3), 8 (opiniones) y 9 (otras propuestas). «Volver» lleva a Profesionales.
+- La copia de Elementor queda en el historial de git (commit b8cd70b).
+- Falta que ella diga cuánto dura una sesión, si atiende en otro sitio y si su foto se puede usar en redes.
+
 ## Pendiente
 
 - Mannu tiene que decir: si «169 €» y «9 €» llevan IVA, y si en A Coruña la tarjeta «Sala completa» (169 €) se enseña en todos los tamaños o se quita (hoy solo se ve en tableta).
@@ -116,4 +126,4 @@ Tarifas (1-12-2026, encargo de Mannu)
 - Sala Nido y Sala Éter comparten descripción en Coworking («Perfecta para pláticas y entrevistas»).
 - `../#contacto` (pie, «Lugo | A Coruña | Online») apunta a un ancla que la portada no tiene.
 - El perfil de Manuel enlaza a una descarga de Google Drive del libro «Un puente a la realidad»: ya salía en la auditoría del 9-11.
-- Siguientes páginas, por orden: los otros nueve perfiles, portada, A Coruña, textos legales.
+- Siguientes páginas, por orden: los otros ocho perfiles, portada, A Coruña, textos legales.

@@ -64,6 +64,11 @@ F.update({
  'manuel-lameiro-descarga':  (U+'2023/04/Home_Descarga-485x365-1.png',485,365,.5,.5),
  'manuel-lameiro-eneagrama': (U+'2023/09/Eneagrama_LogoTeots-01.png',600,600,.5,.5),
 })
+# --- Perfil de Mari Alves (diciembre de 2026): su retrato y el lago al atardecer que ya tenía de fondo
+F.update({
+ 'mari-alves-retrato': ('perfiles/img/mari-alves.webp',860,1075,.5,.5),
+ 'mari-alves-fondo':   (U+'2024/02/dino-reichmuth-YIaRp5Pn4bM-unsplash.jpg',1600,900,.5,.5),
+})
 # --- Tarifas (diciembre de 2026): la Sala Nido en el arco de la portada
 F.update({
  'portada-tarifas': (U+'2025/06/SalaNido-01-1.jpg',860,1075,.62,.5),
