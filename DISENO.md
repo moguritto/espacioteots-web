@@ -111,7 +111,7 @@ Tarifas (1-12-2026, encargo de Mannu)
 Perfil de Mari Alves (3-12-2026, encargo de Mannu: «lee ese audio y mensajes y rehaz su perfil web»)
 - Rehecho con el molde. Fuentes: lo que Mari mandó por WhatsApp el 9-11-2026 (un texto, su teléfono y una nota de voz) y el texto que ya estaba publicado desde el 9-11 (en clave de bienestar, sin lenguaje sanitario).
 - Nuevo bloque «Quién es», sin foto (solo hay un retrato y ya va en el arco): masaje relajante desde 2022 (ella dijo «desde hace 4 años») y experiencia en cruceros de compañías como MSC y Royal Caribbean. Su edad no se pone.
-- Teléfono: 641 01 21 70, el que ella dio como su móvil. El WhatsApp sigue en 611 37 28 58, el número con el que escribe, hasta que confirme si el nuevo también tiene WhatsApp. En su tarjeta de Terapias solo cambia el enlace de llamar.
+- Teléfono y WhatsApp: 641 01 21 70, su número de trabajo. Primero el WhatsApp quedó en el 611 37 28 58 (el número con el que escribe a Mannu); el 3-12-2026 ella confirmó que el 641 es el que usa para trabajar y se pasó todo a ese (perfil y tarjeta de Terapias).
 - Sin Instagram: en la nota de voz explica que el que tiene no es de masaje y que abrirá otro para Lugo; lo mandará.
 - La entrada y el primer párrafo del perfil anterior se juntan en uno para no repetir «maniobras suaves, rítmicas y progresivas». La frase de la foto del lago va sin autor: no es una cita.
 - Sin los bloques 4 (cómo trabaja: cabe en el 3), 8 (opiniones) y 9 (otras propuestas). «Volver» lleva a Profesionales.
