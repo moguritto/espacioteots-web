@@ -10,7 +10,7 @@
     if (P[e.getAttribute('data-perfil')] === false) e.hidden = true;
   });
 
-  /* 2. Profesionales: filtro Lugo / A Coruña. Con #coruna en la dirección abre en A Coruña. */
+  /* 2. Profesionales: filtro Lugo / A Coruña. Con #coruna en la dirección abre en A Coruña y baja hasta Profesionales. */
   var filtro = d.querySelector('.filtro-ciudad');
   if (filtro) {
     var ver = function (c) {
@@ -26,6 +26,7 @@
       if (b) ver(b.dataset.c);
     });
     ver(location.hash === '#coruna' ? 'coruna' : 'lugo');
+    if (location.hash === '#coruna') { var prof = d.getElementById('profesionales'); if (prof) prof.scrollIntoView(); }
   }
 
   /* 3. Cita semanal: escribe las próximas fechas y las enlaza a Google Calendar.

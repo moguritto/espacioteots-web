@@ -73,6 +73,14 @@ F.update({
 F.update({
  'portada-tarifas': (U+'2025/06/SalaNido-01-1.jpg',860,1075,.62,.5),
 })
+# --- A Coruña (diciembre de 2026): la sala de la calle Pozo, para su página y para el mosaico de Inicio
+F.update({
+ 'portada-coruna': (U+'2025/06/Unidad31.jpg',860,1075,.56,.5),
+ 'coruna-1': (U+'2025/06/Unidad2.jpg',1000,750,.5,.5),
+ 'coruna-2': (U+'2025/06/Unidad31.jpg',1000,750,.5,.5),
+ 'coruna-3': (U+'2025/06/Unidad51.png',1000,750,.5,.5),
+ 'coruna-4': (U+'2025/06/Unidad41ok.png',1000,750,.5,.5),
+})
 tot=0
 for name,(src,w,h,fx,fy) in F.items():
     im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')
