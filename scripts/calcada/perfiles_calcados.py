@@ -42,11 +42,12 @@ def build(p):
            f'\t<meta property="og:description" content="{p["desc"]}" />\n'
            f'\t<meta property="og:url" content="https://espacioteots.org/{slug}/" />\n'
            f'\t<meta property="og:site_name" content="Espacio TEOTS" />\n'
-           f'\t<meta property="og:image" content="https://espacioteots.org/perfiles/img/{p["foto"]}" />\n')
+           f'\t<meta property="og:image" content="https://espacioteots.org/perfiles/img/{p["foto"]}" />\n'
+           f'\t<meta name="twitter:card" content="summary_large_image" />\n')
     t = re.sub(r'<title>.*?<!-- / Yoast SEO plugin. -->', seo, t, count=1, flags=re.S)
     t = t.replace("})('roberto-linares');", f"}})('{slug}');")
-    t = t.replace('<meta name="description" content="Roberto Liñares. Terapia Somática - Rebirthing Breathwork">',
-                  f'<meta name="description" content="{p["nombre"]}. {p["esp"]}">')
+    # la segunda meta description (la de Elementor) sobra: ya está la de arriba
+    t = t.replace('\t<meta name="description" content="Roberto Liñares. Terapia Somática - Rebirthing Breathwork">\n', '')
     # --- fondo de la cabecera de foto (ordenador y móvil)
     hero = (f'<style id="perfil-{slug}">'
             f'.elementor-19435 .elementor-element.elementor-element-5c21230:not(.elementor-motion-effects-element-type-background),'
