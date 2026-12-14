@@ -1,0 +1,4 @@
+Emojis de Twemoji (https://github.com/jdecked/twemoji), versión 15.0.0, del paquete npm @twemoji/svg (empaquetado: Samuel Kopp, licencia MIT).
+Gráficos: Copyright 2019 Twitter, Inc and other contributors; 2024 jdecked and other contributors.
+Licencia de los gráficos: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Se usan en la copia de WordPress en lugar de las imágenes que WordPress pedía a s.w.org y Google.
