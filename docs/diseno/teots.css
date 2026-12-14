@@ -337,6 +337,8 @@ a.sala__foto:hover img{transform:scale(1.04)}
 .relacionado__texto .boton{margin-top:auto}
 .relacionado__texto p:has(+ .boton){margin-bottom:1.75rem}
 .volver{margin-top:clamp(2.5rem,5vw,4rem);text-align:center}
+/* Título de sección que es una frase larga (una pregunta, por ejemplo) */
+.titulo-largo{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.15rem);line-height:1.16}
 
 /* ==========================================================================
    Tarifas (/coworking/tarifas/)

@@ -82,6 +82,29 @@ F.update({
  'coruna-4': (U+'2025/06/Unidad41ok.png',1000,750,.5,.5),
  'coruna-arco': (U+'2025/06/Unidad51.png',600,750,.34,.5),
 })
+# --- Los otros ocho perfiles (diciembre de 2026), con el prefijo de su slug:
+#     retrato para el arco, fondo de la frase (el que tenían de fondo en la versión anterior) y alguna foto más
+F.update({
+ 'lucia-martinez-retrato':       (U+'2023/10/PerfilLucia_500.jpg',860,1075,.5,.5),
+ 'lucia-martinez-fondo':         (U+'2024/02/edurne-tx-anVS-UkAsPU-unsplash.jpg',1600,900,.5,.5),
+ 'lucia-martinez-logo':          (U+'2024/02/Transparent-Logo.png',900,547,.5,.5),
+ 'yoga-barbara-carbajal-retrato':(U+'2026/02/Barbara-Carbajal-4.jpg',860,1075,.5,.5),
+ 'yoga-barbara-carbajal-fondo':  (U+'2023/11/9vRvPux7HwNRqwuV7FfeJYeNQw.webp',1600,900,.5,.5),
+ 'yoga-barbara-carbajal-yoga':   (U+'2026/02/Barbara-Carbajal-3-1.jpeg',900,600,.5,.5),
+ 'ana-andrade-retrato':          (U+'2026/07/Ana-Andrade-Perfil.jpg',860,1075,.5,.4),
+ 'ana-andrade-fondo':            (U+'2026/06/Picture1.png',1600,900,.5,.5),
+ 'roberto-linares-retrato':      (U+'2024/11/Rober-2.jpg',860,1075,.5,.45),
+ 'roberto-linares-fondo':        (U+'2024/02/cristian-escobar-abkEAOjnY0s-unsplash.jpg',1600,900,.5,.5),
+ 'roberto-linares-cerca':        (U+'2024/11/rober-1-scaled.jpg',600,750,.5,.4),
+ 'hayat-lanouar-retrato':        (U+'2023/12/hayat-nature.jpg',860,1075,.78,.5),
+ 'hayat-lanouar-fondo':          (U+'2024/02/elena-zakharova-LH6GKnoVOsw-unsplash.jpg',1600,900,.5,.5),
+ 'maria-sonoterapia-retrato':    (U+'2023/02/IMG_20230222_124706-min.jpg',860,1075,.5,.5),
+ 'maria-sonoterapia-fondo':      (U+'2024/02/uta-scholl-z-XneEp44T8-unsplash.jpg',1600,900,.5,.5),
+ 'rocio-quinteiro-retrato':      ('perfiles/img/rocio-quinteiro.webp',860,1075,.58,.5),
+ 'rocio-quinteiro-fondo':        (U+'2024/02/edurne-tx-anVS-UkAsPU-unsplash.jpg',1600,900,.5,.5),
+ 'elisabet-ros-retrato':         ('perfiles/img/elisabet-ros.webp',860,1075,.5,.35),
+ 'elisabet-ros-fondo':           ('perfiles/img/elisabet-mariposas.webp',1600,900,.5,.5),
+})
 tot=0
 for name,(src,w,h,fx,fy) in F.items():
     im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')
