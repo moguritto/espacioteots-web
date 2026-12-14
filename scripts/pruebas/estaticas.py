@@ -164,6 +164,11 @@ def revisar_pagina(pagina):
             continue
         if ancla and fich.endswith('.html') and unquote(ancla) not in ids_de(fich):
             (errores if a_mano else avisos).append(f'{rel}: «{url}» apunta a un ancla que no existe en el destino')
+    # Direcciones absolutas al propio dominio (og:image, JSON-LD…): el archivo tiene que estar en docs/
+    for m in set(re.findall(r'https:(?:\\/\\/|//)espacioteots\.org(?:\\/|/)([^"\'\s<>]+?\.(?:jpe?g|png|webp|gif|svg|mp4|css|js))', texto)):
+        ruta_abs = unquote(m.replace('\\/', '/'))
+        if not os.path.exists(os.path.join(DOCS, ruta_abs)):
+            errores.append(f'{rel}: https://espacioteots.org/{ruta_abs} no existe en docs/')
     for h in l.sin_nombre:
         errores.append(f'{rel}: enlace sin texto ni aria-label ({h})')
     if a_mano or TODO:
