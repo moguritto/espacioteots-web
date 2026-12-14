@@ -4,11 +4,11 @@
 set -u
 cd "$(dirname "$0")/../.."
 fallo=0
-echo "== Pruebas estáticas (HTML, enlaces, anclas, JSON, lang, alt, noopener)"
+echo "== Pruebas estáticas (HTML, enlaces, anclas, JSON, lang, alt, noopener, SEO, contacto, spam)"
 python3 -I scripts/pruebas/estaticas.py || fallo=1
 echo
 if node -e "require('playwright')" 2>/dev/null; then
-  echo "== Pruebas en navegador (escritorio y móvil)"
+  echo "== Pruebas en navegador (1280, 768 y 360 px)"
   node scripts/pruebas/navegador.cjs "$@" || fallo=1
 else
   echo "== Pruebas en navegador: omitidas (falta Playwright: npm i -g playwright && npx playwright install chromium)"
