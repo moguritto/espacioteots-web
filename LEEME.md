@@ -23,6 +23,5 @@ Copia **calcada** de espacioteots.org (26/10/2026): es la web original de WordPr
 
 ## Páginas rehechas a mano (noviembre y diciembre de 2026)
 
-`/terapias/`, `/coworking/`, `/coworking/tarifas/`, `/salas/`, `/manuel-lameiro/` y `/mari-alves/` ya no son la copia de WordPress: están escritas a mano
-con una hoja de estilo común (`docs/diseno/`). Antes de tocarlas o de rehacer otra
-página, leer `DISENO.md`. El resto de la web sigue siendo la copia calcada.
+Desde el 14-12-2026 todas las páginas están escritas a mano con una hoja de estilo común
+(`docs/diseno/`); ninguna es ya la copia de WordPress. Antes de tocarlas, leer `DISENO.md`.

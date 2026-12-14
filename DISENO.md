@@ -10,10 +10,10 @@ Estado a 3 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar un
 | Comportamiento común (filtro de ciudad, perfiles apagados, fechas, mapa, pases de fotos) | `docs/diseno/teots.js` |
 | Tipografías alojadas aquí: Fraunces (títulos) e Instrument Sans (texto), licencia OFL | `docs/diseno/letras/` |
 | Fotos ligeras en WebP, sacadas de `wp-content/uploads` | `docs/diseno/fotos/` |
-| Páginas ya rehechas a mano | `docs/terapias/`, `docs/coworking/`, `docs/coworking/tarifas/`, `docs/salas/`, `docs/manuel-lameiro/`, `docs/mari-alves/` |
-| Herramientas para rehacer las demás | `scripts/nuevo/` |
+| Páginas rehechas a mano | Todas: Inicio, `terapias/`, `coworking/`, `coworking/coruna/`, `coworking/tarifas/`, `salas/`, los diez perfiles, `tarifas-2026-manuel/`, `aviso-legal/`, `politica-de-privacidad/` y `404.html` |
+| Herramientas con las que se rehicieron | `scripts/nuevo/` |
 
-El resto de la web sigue siendo la copia de WordPress (Elementor). Las dos conviven: mismas direcciones, mismas anclas.
+Desde el 14-12-2026 ninguna página visible es ya la copia de WordPress (Elementor): solo quedan las redirecciones y `wp-content/uploads`, de donde salen las fotos. La copia de cada página queda en el historial de git (hasta el commit d8457fc). Mismas direcciones, mismas anclas.
 
 ## La idea visual
 
@@ -45,11 +45,13 @@ Terapias: `practicas`/`practica` · `filtro-ciudad` · `equipo`/`persona` · `ci
 Coworking: `ventajas` · `planes`/`plan` · `salas`/`sala` · `comparativa` · `opiniones`/`opinion` · `duo`.
 Salas: `portada--salas` con `puertas`/`puerta` · `estancia` (+ `--inversa`) · `pase-caja` > `pase` · `rasgos`.
 Tarifas: `portada__precios` · `tramos`/`tramo` (+ `--medio`) con `tramo__desde`, `tramo__precio`, `tramo__nota` · `modos` · `partes--tres` · `puertas--tarifas` con `puerta__que` · `aparte` · `opinion--suelta` · `contacto__datos--dos`.
-Perfiles: `portada--perfil` · `perfil__que` · `frase` · `par` (+ `--inversa`, `--arriba`) · `partes` · `partida` · `puntos` · `destacado` · `credenciales` · `sedes` · `relacionados`/`relacionado` · `volver`.
+Perfiles: `portada--perfil` · `perfil__que` · `frase` · `par` (+ `--inversa`, `--arriba`) · `partes` · `partida` · `puntos` · `destacado` · `credenciales` · `sedes` · `relacionados`/`relacionado` · `volver` · `titulo-largo` (un título que es una frase larga).
+Inicio: `caminos`/`camino` (las dos puertas, con `camino__precio` y `camino__vias`) · `sitios` con `sitios__vias` · logotipo neutro `docs/diseno/logo-espacio-teots.png`.
+A Coruña: `planes--tres`. Tarifas de un profesional: `sesiones`/`sesion` con `sesion__dura` y `sesion__precio` · `sitios-linea`. Textos legales: `portada--texto` · `legal` con `datos`.
 
 ## El molde de perfil
 
-`docs/manuel-lameiro/index.html` es el molde de los otros nueve perfiles. Lleva comentarios `<!-- 1 … 9 -->` con sus bloques:
+`docs/manuel-lameiro/index.html` es el molde de los otros nueve perfiles (los nueve están ya hechos con él). Lleva comentarios `<!-- 1 … 9 -->` con sus bloques:
 
 1. Portada: nombre, práctica, dos acciones y retrato en el arco con el amanecer.
 2. Frase sobre la foto de naturaleza de cada profesional (la que tenía de fondo en la versión anterior).
@@ -124,6 +126,19 @@ Perfil de Mari Alves (3-12-2026, encargo de Mannu: «lee ese audio y mensajes y 
 - Logo: Mannu quiere «COWORKING» en lugar de «RENT» en toda la web (`wp-content/uploads/2025/06/Logo_Rent-Marron.png` y sus textos alternativos «Espacio Teots Rent»). Aplazado por él el 1-12-2026.
 - Sala Amanecer: «dos áreas separadas por un blindaje». Parece una errata (¿biombo?).
 - Sala Nido y Sala Éter comparten descripción en Coworking («Perfecta para pláticas y entrevistas»).
-- `../#contacto` (pie, «Lugo | A Coruña | Online») apunta a un ancla que la portada no tiene.
 - El perfil de Manuel enlaza a una descarga de Google Drive del libro «Un puente a la realidad»: ya salía en la auditoría del 9-11.
-- Siguientes páginas, por orden: los otros ocho perfiles, portada, A Coruña, textos legales.
+- Código postal de A Coruña: Inicio, Tarifas, A Coruña, el perfil de Manuel y sus tarifas dicen 15003; los perfiles de Rocío y Elisabet, 15005. Mannu tiene que decir cuál es.
+- Ana Andrade: el «Taller grupal: Relaciones de pareja» enlazaba a su propia página. Ahora es una línea en su banda de cita; falta saber si sigue en pie y sus fechas.
+- Lucía Martínez: su retrato mide 500 px y en el arco se ve algo blando. Pedirle una foto mayor.
+- Política de Privacidad: dice que algunas páginas cargan tipografías de Google y una publicación de Instagram. Ya no es así (las letras están aquí y el mapa solo se carga al pedirlo). El texto legal no se ha tocado: lo decide Mannu.
+- «María Nuñez» va sin tilde en la u en toda la web, salvo en la descripción de su página. Preguntarle cómo lo escribe.
+
+## Estado al 14-12-2026 (Claude Fable 5.2)
+
+- Rehechas en esta sesión: Inicio, A Coruña, los ocho perfiles que faltaban (Lucía, Barbara, Ana, Roberto, Hayat, María, Rocío, Elisabet), las tarifas de Manuel, Aviso Legal, Política de Privacidad y la 404. Mari Alves (Opus 5.5, con el molde) se dejó como estaba.
+- Inicio: fuera el vídeo de fondo; ya tiene el ancla `#contacto` a la que apuntaban los pies. `terapias/#coruna` baja ahora hasta Profesionales.
+- A Coruña: se copió lo que se veía en ordenador y en móvil (tres formas de alquilar). La tarjeta «Sala completa» solo salía en tableta y no está.
+- Texto al pie de la letra en todas, con erratas corregidas y sin párrafos repetidos. Cada commit dice qué se tocó.
+- Comprobado: 20 páginas, sin enlaces internos ni anclas rotas, sin imágenes que falten, sin desbordes ni errores en móvil, tableta y ordenador (servidor local y Playwright).
+- `sitemap.xml`: añadidos `mari-alves`, `rocio-quinteiro` y `elisabet-ros`.
+- Las páginas nuevas enlazan `teots.css?v=3`.
