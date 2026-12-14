@@ -105,6 +105,10 @@ F.update({
  'elisabet-ros-retrato':         ('perfiles/img/elisabet-ros.webp',860,1075,.5,.35),
  'elisabet-ros-fondo':           ('perfiles/img/elisabet-mariposas.webp',1600,900,.5,.5),
 })
+# --- Tarifas de Manuel (diciembre de 2026): el fondo de su frase
+F.update({
+ 'tarifas-2026-manuel-fondo': (U+'2021/10/pexels-pixabay-48794-1024x687.jpg',1600,900,.5,.5),
+})
 tot=0
 for name,(src,w,h,fx,fy) in F.items():
     im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')

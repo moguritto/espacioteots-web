@@ -388,6 +388,16 @@ a.sala__foto:hover img{transform:scale(1.04)}
 .sitios p{color:var(--marron)}
 .sitios .sitios__vias{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.1rem;color:var(--tinta)}
 
+/* Tarifas de un profesional (/tarifas-2026-manuel/): una fila por tipo de sesión */
+.sesiones{border-top:1px solid var(--yute)}
+.sesion{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,.5fr) minmax(0,1.75fr);gap:.75rem clamp(1.5rem,4vw,3.5rem);align-items:start;padding:clamp(1.6rem,3vw,2.4rem) 0;border-bottom:1px solid var(--lino-2)}
+.sesion__dura{margin:.35rem 0 0;color:var(--marron);font-weight:500}
+.sesion__precio{margin:0;font:340 clamp(2.1rem,1.5rem + 2vw,3rem)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.sesion__precio span{display:block;margin-top:.5rem;font:500 .95rem/1.2 var(--sans);letter-spacing:0;color:var(--marron)}
+.sesion > p:last-child{color:var(--marron);font-size:1rem;line-height:1.55;max-width:40em}
+.seccion--lino .sesion{border-bottom-color:var(--lino-2)}
+.sitios-linea{margin:1rem 0 0;color:var(--marron);font-weight:500}
+
 /* A Coruña (/coworking/coruna/): una sola sala y tres formas de alquilarla */
 .planes--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
 .planes--tres .plan__precios{min-height:3.2em}
@@ -490,6 +500,11 @@ a.sala__foto:hover img{transform:scale(1.04)}
   .modos li:first-child{border-top:0}
   .puertas--tarifas li{flex-basis:58%}
   .aparte .enlace{display:block;margin:.5rem 0 0}
+}
+/* Tarifas de un profesional en pantallas pequeñas: nombre y precio arriba, el texto debajo */
+@media (max-width:53.75rem){
+  .sesion{grid-template-columns:minmax(0,1fr) auto}
+  .sesion > p:last-child{grid-column:1/-1}
 }
 /* Inicio en pantallas pequeñas */
 @media (max-width:40rem){
