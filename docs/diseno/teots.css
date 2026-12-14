@@ -392,7 +392,7 @@ a.sala__foto:hover img{transform:scale(1.04)}
   .menu a::after{bottom:0}
   .portada__rejilla{grid-template-columns:minmax(0,1fr)}
   .portada h1,.portada--larga h1{max-width:12ch}
-  .portada__imagen{justify-self:center;width:min(66%,21rem);margin:3.5rem 0 0}
+  .portada__imagen{justify-self:center;width:min(66%,21rem);margin:clamp(3.5rem,1rem + 16vw,7rem) 0 0}
   .actividades,.partida{grid-template-columns:minmax(0,1fr)}
   .ventajas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .salas{grid-template-columns:repeat(2,minmax(0,1fr))}
