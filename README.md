@@ -67,7 +67,7 @@ Lo que se ve en el repositorio:
 | Carpeta | Qué hay |
 | --- | --- |
 | `docs/` | La web publicada. Una carpeta por página, con su `index.html`. |
-| `docs/diseno/` | Hoja de estilo (`teots.css`), comportamiento (`teots.js`), tipografías (`letras/`, licencia OFL) y fotos ligeras en WebP (`fotos/`) de las páginas hechas a mano. |
+| `docs/diseno/` | Hoja de estilo (`teots.css`), comportamiento (`teots.js`), tipografías (`letras/`, licencia OFL; `letras/eventon.css` y `letras/noto-sans/` son las del calendario EventON de la copia, antes pedidas a Google) y fotos ligeras en WebP (`fotos/`) de las páginas hechas a mano. |
 | `docs/perfiles/` | Interruptor de perfiles (`activos.js`) y fotos de los perfiles nuevos (`img/`). |
 | `docs/wp-content/`, `docs/wp-includes/` | Estilos, letras, fotos y vídeo de la copia de WordPress. No hace falta tocarlos. |
 | `scripts/pruebas/` | Pruebas automáticas (ver arriba). |
