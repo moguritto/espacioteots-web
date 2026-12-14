@@ -3,7 +3,8 @@
 // Levanta un servidor local solo en 127.0.0.1, abre cada página en escritorio y en móvil y falla si:
 //   · algún archivo propio de la web da error (404…);
 //   · la página lanza errores de JavaScript;
-//   · en móvil, una página se sale por los lados (scroll horizontal).
+//   · una página se sale por los lados (scroll horizontal) a 360, 768 o 1280 px de ancho;
+//   · en las portadas hechas a mano, los rayos del amanecer tapan el texto o los botones.
 // Las peticiones a otros dominios (Google Maps, YouTube…) se bloquean: la prueba no depende de Internet.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -29,8 +30,9 @@ const servidor = http.createServer((q, r) => {
   const base = `http://127.0.0.1:${PUERTO}/`;
   const nav = await chromium.launch();
   const fallos = [];
-  for (const [ancho, alto, modo] of [[1280, 800, 'escritorio'], [390, 844, 'movil']]) {
-    const ctx = await nav.newContext({ viewport: { width: ancho, height: alto }, isMobile: modo === 'movil', hasTouch: modo === 'movil' });
+  for (const [ancho, alto, modo] of [[1280, 800, 'escritorio'], [768, 1024, 'tableta'], [360, 740, 'movil']]) {
+    const tactil = modo !== 'escritorio';
+    const ctx = await nav.newContext({ viewport: { width: ancho, height: alto }, isMobile: tactil, hasTouch: tactil });
     await ctx.route(u => !u.href.startsWith(base), ruta => ruta.abort());
     for (const pg of [...A_MANO, ...COPIA]) {
       const p = await ctx.newPage();
@@ -40,10 +42,18 @@ const servidor = http.createServer((q, r) => {
       await p.goto(base + pg, { waitUntil: 'load', timeout: 60000 }).catch(e => fallos.push(`${nombre}: no carga (${e.message.slice(0, 80)})`));
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); }).catch(() => {});
       await p.waitForTimeout(400);
-      if (modo === 'movil') {
-        const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        if (sobra > 1) fallos.push(`${nombre}: se sale ${sobra}px por la derecha en móvil`);
-      }
+      const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (sobra > 1) fallos.push(`${nombre}: se sale ${sobra}px por la derecha a ${ancho}px`);
+      const tapados = await p.evaluate(() => {
+        const sol = document.querySelector('.amanecer'), texto = document.querySelector('.portada__texto');
+        if (!sol || !texto) return [];
+        const rayos = [...sol.querySelectorAll('line')].map(l => l.getBoundingClientRect());
+        return [...texto.querySelectorAll('a, p, h1')].filter(e => {
+          const c = e.getBoundingClientRect();
+          return rayos.some(r => r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top);
+        }).map(e => e.textContent.trim().slice(0, 30));
+      });
+      if (tapados.length) fallos.push(`${nombre}: los rayos del amanecer tapan «${tapados.join('», «')}» a ${ancho}px`);
       if (CAPTURAS) { fs.mkdirSync(CAPTURAS, { recursive: true }); await p.screenshot({ path: path.join(CAPTURAS, `${modo}_${(pg || 'inicio').replace(/\//g, '_')}.png`), fullPage: true }); }
       await p.close();
     }
@@ -51,7 +61,7 @@ const servidor = http.createServer((q, r) => {
   }
   await nav.close(); servidor.close();
   const unicos = [...new Set(fallos)];
-  console.log(`Páginas probadas: ${A_MANO.length + COPIA.length} (escritorio y móvil)`);
+  console.log(`Páginas probadas: ${A_MANO.length + COPIA.length} (a 1280, 768 y 360 px)`);
   if (unicos.length) { console.log(`\nFALLOS (${unicos.length}):`); unicos.forEach(f => console.log('  ✗ ' + f)); process.exit(1); }
   console.log('Sin fallos.');
 })();
