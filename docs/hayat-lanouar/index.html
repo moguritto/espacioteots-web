@@ -789,13 +789,11 @@ document.addEventListener('DOMContentLoaded', function() {
               e.preventDefault();
               e.stopPropagation();
               
-              console.log('Volver button clicked (jQuery)');
               smoothScrollToTop(2000);
               
               return false;
             });
             
-            console.log('Added listener to Volver button (jQuery):', $button[0]);
           }
         });
       });
@@ -811,7 +809,6 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             e.stopPropagation();
             
-            console.log('Volver element clicked via delegation');
             smoothScrollToTop(2000);
             
             return false;
@@ -820,7 +817,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       }, true);
       
-      console.log('Added document-level click listener for Volver');
     }
   }
   
@@ -868,13 +864,11 @@ document.addEventListener('DOMContentLoaded', function() {
       possibleSelectors.forEach(function(selector) {
         const $elements = jQuery(selector);
         if ($elements.length > 0) {
-          console.log('Found Volver button by selector:', selector);
           
           $elements.each(function() {
             const $el = jQuery(this);
             $el.on('click', function(e) {
               e.preventDefault();
-              console.log('Volver clicked (direct selector)');
               smoothScrollToTop(2000);
               return false;
             });
@@ -896,7 +890,6 @@ document.addEventListener('DOMContentLoaded', function() {
           if (el.textContent.trim() === 'Volver') {
             // Add onclick directly to the element
             el.setAttribute('onclick', 'event.preventDefault(); window.scrollTo({top: 0, behavior: "smooth"}); return false;');
-            console.log('Added inline onclick to:', el);
           }
         }
       }
@@ -928,13 +921,11 @@ document.addEventListener('DOMContentLoaded', function() {
          target.closest('button, a, .elementor-button, [class*="button"]').textContent.trim() === 'Volver')) {
       
       e.preventDefault();
-      console.log('Volver button clicked via event delegation');
       smoothScrollToTop(2000);
       return false;
     }
   });
   
-  console.log('All "Volver" button handlers set up');
 });
 </script>
 <script type="speculationrules">
