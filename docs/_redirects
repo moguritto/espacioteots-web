@@ -1,0 +1,50 @@
+# Redirecciones permanentes (301) de las direcciones antiguas de WordPress.
+# Solo las usa Cloudflare Pages (o Netlify). En GitHub Pages este archivo no hace nada:
+# allí funcionan las páginas «Redirigiendo…» que hay en cada carpeta antigua.
+# Formato: origen destino código. Una línea por dirección. Comprobar con:
+#   python3 -I scripts/redirecciones/comprobar.py docs
+# Con Cloudflare, estas reglas mandan aunque exista la carpeta antigua.
+
+# --- Páginas antiguas o duplicadas (las mismas que las carpetas «Redirigiendo…») ---
+/alquiler/coruna/                            /coworking/coruna/        301
+/alquiler/                                   /coworking/               301
+/coworking/coruna-old/                       /coworking/coruna/        301
+/coworking/tarifas-2/                        /coworking/tarifas/       301
+/tarifas/                                    /coworking/tarifas/       301
+/tarifas-2/                                  /coworking/tarifas/       301
+/salas-copy/                                 /salas/                   301
+/espacio-teots-salas-en-lugo/                /salas/                   301
+/espacio-teots-one-page/                     /coworking/               301
+/info/                                       /coworking/               301
+/eventos/                                    /terapias/                301
+/videos/                                     /                         301
+/masaje-jhon-fernando-hidalgo-zapata/        /terapias/                301
+/patricia-albarran/                          /terapias/                301
+/events/relaciones-de-pareja-taller-grupal/  /ana-andrade/             301
+/recursos/                                   https://teots.org/recursos/ 301
+
+# --- Calendario de eventos (EventON) y menú de WordPress ---
+/events/*                                    /terapias/#actividades    301
+/event-type/*                                /terapias/#actividades    301
+/event-location/*                            /terapias/#ubicacion      301
+/event-organizer/*                           /terapias/#profesionales  301
+/wpr_mega_menu/*                             /                         301
+
+# --- Restos de WordPress que los buscadores y los robots siguen pidiendo ---
+/feed/*                                      /                         301
+/comments/feed/*                             /                         301
+/author/*                                    /                         301
+/category/*                                  /                         301
+/tag/*                                       /                         301
+/sample-page/                                /                         301
+/wp-login.php                                /                         301
+/wp-admin/*                                  /                         301
+/xmlrpc.php                                  /                         301
+/wp-json/*                                   /                         301
+/sitemap_index.xml                           /sitemap.xml              301
+/wp-sitemap.xml                              /sitemap.xml              301
+/page-sitemap.xml                            /sitemap.xml              301
+/ajde_events-sitemap.xml                     /sitemap.xml              301
+/event_location-sitemap.xml                  /sitemap.xml              301
+/event_type-sitemap.xml                      /sitemap.xml              301
+/wpr_mega_menu-sitemap.xml                   /sitemap.xml              301

@@ -1,0 +1,16 @@
+{
+  "name": "Espacio Teots",
+  "short_name": "Teots",
+  "description": "Terapias, talleres y alquiler de salas para profesionales del bienestar en Lugo, A Coruña y online.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#FBF8F1",
+  "theme_color": "#FBF8F1",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
