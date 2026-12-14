@@ -69,7 +69,7 @@ python3 -I scripts/nuevo/fotos.py docs docs/diseno/fotos                        
 python3 -I scripts/nuevo/comprobar.py docs PAGINA original.html /tmp/vis.txt /tmp/vis.movil.txt
 ```
 
-`extraer.py` saca también lo que Elementor tenía oculto; lo que manda es `visible.cjs`. `comprobar.py` avisa de textos del original que faltan, enlaces externos que no estaban, enlaces internos rotos, imágenes sin medidas e ids repetidos. Servir `docs/` con `python3 -m http.server 8765` y mirar capturas en escritorio y móvil antes de publicar. `visible.cjs` usa Playwright con las rutas del entorno de Claude en la nube.
+`extraer.py` saca también lo que Elementor tenía oculto; lo que manda es `visible.cjs`. `comprobar.py` avisa de textos del original que faltan, enlaces externos que no estaban, enlaces internos rotos, imágenes sin medidas e ids repetidos. Servir `docs/` con `python3 -m http.server 8765 --bind 127.0.0.1 -d docs` (solo en este ordenador) y mirar capturas en escritorio y móvil antes de publicar. `visible.cjs` usa el Playwright instalado (otro navegador: variable `CHROME`).
 
 ## Decisiones tomadas (27-11-2026)
 
