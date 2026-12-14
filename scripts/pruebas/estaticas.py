@@ -10,7 +10,7 @@ Comprueba en cada página .html de docs/:
   · que no haya ids repetidos;
   · que las imágenes tengan alt y los enlaces, un nombre accesible (texto, alt o aria-label);
   · que los enlaces target="_blank" lleven rel="noopener";
-y además: que los .json del repo sean válidos y que no queden console.log en el JS propio.
+y además: que sitemap.xml sea válido y tenga los perfiles activos, que los .json del repo sean válidos y que no queden console.log en el JS propio.
 
 Sale con código 1 si hay errores. Las páginas de la copia de WordPress se revisan con
 menos exigencia (solo enlaces internos, lang y JSON), porque son la copia calcada.
@@ -203,6 +203,30 @@ def revisar_json():
                 errores.append(f'{os.path.relpath(p, DOCS)}: JSON-LD no válido ({e})')
 
 
+def revisar_sitemap():
+    import xml.etree.ElementTree as ET
+    ruta = os.path.join(DOCS, 'sitemap.xml')
+    try:
+        raiz = ET.parse(ruta).getroot()
+    except Exception as e:
+        errores.append(f'docs/sitemap.xml: XML no válido ({e})')
+        return
+    locs = [u.text.strip() for u in raiz.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    for u in locs:
+        ruta_pg = re.sub(r'^https://espacioteots\.org/', '', u)
+        fich = os.path.join(DOCS, ruta_pg, 'index.html')
+        if not os.path.isfile(fich):
+            errores.append(f'docs/sitemap.xml: {u} no existe en docs/')
+        elif 'http-equiv="refresh"' in open(fich, encoding='utf-8').read()[:800]:
+            errores.append(f'docs/sitemap.xml: {u} es una redirección, no una página')
+    activos = open(os.path.join(DOCS, 'perfiles', 'activos.js'), encoding='utf-8').read()
+    for slug in re.findall(r'"([a-z0-9-]+)"\s*:\s*true', activos):
+        fich = os.path.join(DOCS, slug, 'index.html')
+        if os.path.isfile(fich) and 'http-equiv="refresh"' not in open(fich, encoding='utf-8').read()[:800] \
+                and f'https://espacioteots.org/{slug}/' not in locs:
+            errores.append(f'docs/sitemap.xml: falta el perfil activo /{slug}/')
+
+
 def revisar_js_propio():
     for carpeta in ('diseno', 'perfiles'):
         for base, _, files in os.walk(os.path.join(DOCS, carpeta)):
@@ -227,6 +251,7 @@ def main():
         revisar_pagina(p)
         n += 1
     revisar_json()
+    revisar_sitemap()
     revisar_js_propio()
     print(f'Páginas revisadas: {n}')
     if avisos and TODO:
