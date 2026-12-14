@@ -8,7 +8,7 @@ Comprueba en cada página .html de docs/:
   · que el HTML se pueda leer y que lleve <html lang="es…">;
   · que existan los archivos internos enlazados (href, src, srcset) y las anclas (#id);
   · que no haya ids repetidos;
-  · que las imágenes tengan alt;
+  · que las imágenes tengan alt y los enlaces, un nombre accesible (texto, alt o aria-label);
   · que los enlaces target="_blank" lleven rel="noopener";
 y además: que los .json del repo sean válidos y que no queden console.log en el JS propio.
 
@@ -38,6 +38,8 @@ class Lector(HTMLParser):
         self.blank = []
         self.en_script = False
         self.scripts = []
+        self.abiertos = []   # enlaces <a> abiertos, para ver si tienen nombre accesible
+        self.sin_nombre = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -58,19 +60,38 @@ class Lector(HTMLParser):
                         self.refs.append((tag, at, url))
         if tag == 'img':
             self.imgs.append(a)
+            if self.abiertos:
+                self.abiertos[-1]['texto'] += a.get('alt') or ''
+        if tag == 'a' and a.get('href'):
+            oculto = a.get('aria-hidden') == 'true' or a.get('tabindex') == '-1'
+            nombre = (a.get('aria-label') or a.get('title') or '') + ('x' if oculto else '')
+            self.abiertos.append({'href': a['href'], 'texto': nombre})
+        elif self.abiertos and a.get('aria-label'):
+            self.abiertos[-1]['texto'] += a['aria-label']
         if tag == 'a' and a.get('target') == '_blank':
             rel = (a.get('rel') or '').split()
             if 'noopener' not in rel and 'noreferrer' not in rel:
                 self.blank.append(a.get('href'))
         self.en_script = tag == 'script' and a.get('type') in (None, '', 'text/javascript', 'module')
 
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag == 'a' and self.abiertos:
+            self.handle_endtag('a')
+
     def handle_endtag(self, tag):
         if tag == 'script':
             self.en_script = False
+        if tag == 'a' and self.abiertos:
+            enlace = self.abiertos.pop()
+            if not enlace['texto'].strip():
+                self.sin_nombre.append(enlace['href'])
 
     def handle_data(self, d):
         if self.en_script:
             self.scripts.append(d)
+        elif self.abiertos:
+            self.abiertos[-1]['texto'] += d
 
 
 def es_externo(url):
@@ -123,10 +144,6 @@ def revisar_pagina(pagina):
     except Exception as e:  # noqa
         errores.append(f'{rel}: el HTML no se puede leer ({e})')
         return
-    # Redirecciones mínimas (meta refresh) no necesitan más.
-    if len(texto) < 1000 and 'http-equiv="refresh"' in texto:
-        for _, _, url in l.refs:
-            pass
     if not (l.lang or '').lower().startswith('es'):
         errores.append(f'{rel}: <html lang> es «{l.lang}», debería empezar por «es»')
     vistos = set()
@@ -147,6 +164,8 @@ def revisar_pagina(pagina):
             continue
         if ancla and fich.endswith('.html') and unquote(ancla) not in ids_de(fich):
             (errores if a_mano else avisos).append(f'{rel}: «{url}» apunta a un ancla que no existe en el destino')
+    for h in l.sin_nombre:
+        errores.append(f'{rel}: enlace sin texto ni aria-label ({h})')
     if a_mano or TODO:
         dup = sorted({i for i in l.ids if l.ids.count(i) > 1})
         if dup:
@@ -161,8 +180,6 @@ def revisar_pagina(pagina):
         for s in l.scripts:
             if re.search(r'\bconsole\.log\s*\(', s):
                 (errores if a_mano else avisos).append(f'{rel}: console.log en un <script> de la página')
-    for s in l.scripts:
-        pass
     return clave
 
 
