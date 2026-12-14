@@ -1,8 +1,8 @@
 // texto VISIBLE real (innerText) de una página en escritorio y móvil
-const {chromium,devices}=require('/opt/npm-tools/node_modules/playwright');
+const {chromium,devices}=require('playwright');
 (async()=>{
   const url=process.argv[2];
-  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+  const b=await chromium.launch(process.env.CHROME ? {executablePath:process.env.CHROME,args:['--no-sandbox']} : {});
   const res={};
   for(const mode of ['desktop','movil']){
     const ctx=mode==='movil'?await b.newContext({...devices['iPhone 13']}):await b.newContext({viewport:{width:1440,height:900}});
