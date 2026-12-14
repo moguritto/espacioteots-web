@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada | Espacio Teots</title><meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
-<script>var B=location.hostname.endsWith('github.io')?'/espacioteots-web/':'/';</script>
+<script>var B=location.hostname.endsWith('github.io')?'/espacioteots-web/':'/';
+/* Oswald y Poppins desde la propia web (las mismas que aloja Elementor), no desde Google. La 404 se sirve en cualquier dirección, por eso la ruta se monta con B. */
+['oswald','poppins'].forEach(function(f){document.write('<link rel="stylesheet" href="'+B+'wp-content/uploads/elementor/google-fonts/css/'+f+'.css">')});</script>
 <style>
 :root{--arena:#F0E8D1;--crema:#FBF8EF;--marron:#67604D;--oro:#A29171;--oro-texto:#75674D;--texto:#5d5645}
 *{box-sizing:border-box}
