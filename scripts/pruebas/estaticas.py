@@ -5,6 +5,11 @@ Uso:  python3 -I scripts/pruebas/estaticas.py            (desde la raíz del rep
       python3 -I scripts/pruebas/estaticas.py --todo    (también avisos menores)
 
 Comprueba en cada página .html de docs/:
+  · SEO técnico: un solo <title> y una meta description, únicos en toda la web; canonical y og:url
+    de la propia página; og:* y twitter:card presentes; og:image y JSON-LD con direcciones completas;
+  · contacto: WhatsApp (wa.me/34…), teléfonos (+34 y 9 cifras) y correos bien escritos;
+  · limpieza: sin scripts de otros dominios no permitidos, meta generator, restos tras </html>,
+    palabras de spam ni enlaces externos ocultos;
   · que el HTML se pueda leer y que lleve <html lang="es…">;
   · que existan los archivos internos enlazados (href, src, srcset) y las anclas (#id);
   · que no haya ids repetidos;
@@ -180,12 +185,118 @@ def revisar_pagina(pagina):
                 (errores if a_mano else avisos).append(f'{rel}: imagen sin alt ({img.get("src")})')
             if a_mano and not (img.get('width') and img.get('height')):
                 avisos.append(f'{rel}: imagen sin width/height ({img.get("src")})')
-        for h in l.blank:
-            (errores if a_mano else avisos).append(f'{rel}: target="_blank" sin rel="noopener" ({h})')
-        for s in l.scripts:
-            if re.search(r'\bconsole\.log\s*\(', s):
-                (errores if a_mano else avisos).append(f'{rel}: console.log en un <script> de la página')
+    for h in l.blank:
+        errores.append(f'{rel}: target="_blank" sin rel="noopener" ({h})')
+    for s in l.scripts:
+        if re.search(r'\bconsole\.log\s*\(', s):
+            errores.append(f'{rel}: console.log en un <script> de la página')
+    revisar_seo(pagina, rel, texto)
+    revisar_contacto_y_limpieza(rel, texto)
     return clave
+
+
+# ---------------------------------------------------------------- SEO técnico
+TITULOS, DESCRIPCIONES = {}, {}
+CAMPOS_URL_LD = ('@id', 'url', 'item', 'contentUrl', 'logo', 'image', 'target')
+
+
+def es_redireccion(texto):
+    return 'http-equiv="refresh"' in texto[:800]
+
+
+def revisar_seo(pagina, rel, texto):
+    if es_redireccion(texto) or rel == '404.html':
+        return
+    cab = texto[:texto.find('</head>')]
+    esperado = 'https://espacioteots.org/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+    titulos = re.findall(r'<title>(.*?)</title>', cab, re.S)
+    descs = re.findall(r'<meta name=["\']description["\'] content=["\']([^"\']*)', cab)
+    if len(titulos) != 1:
+        errores.append(f'{rel}: tiene {len(titulos)} <title> (debe haber uno)')
+    if len(descs) != 1:
+        errores.append(f'{rel}: tiene {len(descs)} meta description (debe haber una)')
+    for t in titulos[:1]:
+        TITULOS.setdefault(t.strip(), []).append(rel)
+        if re.search(r'\s-\s*\|', t):
+            errores.append(f'{rel}: título con «-» suelto: «{t}»')
+    for d in descs[:1]:
+        DESCRIPCIONES.setdefault(d.strip(), []).append(rel)
+    canon = re.findall(r'<link rel=["\']canonical["\'] href=["\']([^"\']+)', cab)
+    if canon != [esperado]:
+        errores.append(f'{rel}: canonical {canon}, debería ser [{esperado}]')
+    for prop in ('og:title', 'og:description', 'og:url', 'og:image'):
+        if not re.search(r'<meta property=["\']%s["\'] content=["\'][^"\']+' % prop, cab):
+            if not (prop == 'og:image' and rel.startswith(('aviso-legal', 'politica-de-privacidad'))):
+                errores.append(f'{rel}: falta {prop}')
+    if not re.search(r'<meta name=["\']twitter:card["\']', cab):
+        errores.append(f'{rel}: falta twitter:card')
+    for prop, valor in re.findall(r'<meta (?:property|name)=["\']((?:og|twitter):(?:url|image))["\'] content=["\']([^"\']*)', cab):
+        if not valor.startswith('https://'):
+            errores.append(f'{rel}: {prop} tiene que ser una dirección completa (https://…), no «{valor}»')
+    og_url = re.findall(r'<meta property=["\']og:url["\'] content=["\']([^"\']*)', cab)
+    if og_url and og_url[0] != esperado:
+        errores.append(f'{rel}: og:url «{og_url[0]}» no coincide con la página')
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', texto, re.S):
+        try:
+            datos = json.loads(m.group(1))
+        except Exception:
+            continue  # ya lo cuenta revisar_json
+        pila = [datos]
+        while pila:
+            x = pila.pop()
+            if isinstance(x, dict):
+                if x.get('@type') == 'SearchAction':
+                    errores.append(f'{rel}: JSON-LD con SearchAction, pero la web no tiene buscador')
+                for k, v in x.items():
+                    vals = v if isinstance(v, list) else [v]
+                    for u in vals:
+                        if k in CAMPOS_URL_LD and isinstance(u, str) and not u.startswith('http'):
+                            errores.append(f'{rel}: JSON-LD «{k}» relativo: «{u}»')
+                        elif isinstance(u, (dict, list)):
+                            pila.append(u)
+            elif isinstance(x, list):
+                pila.extend(x)
+
+
+def revisar_duplicados_seo():
+    for nombre_campo, tabla in (('título', TITULOS), ('meta description', DESCRIPCIONES)):
+        for valor, pags in tabla.items():
+            if len(pags) > 1:
+                errores.append(f'{nombre_campo} repetido en {pags}: «{valor[:70]}»')
+
+
+# ------------------------------------------------- contacto, spam y restos
+SCRIPTS_AJENOS_PERMITIDOS = {'www.instagram.com'}   # publicación incrustada en /tarifas-2026-manuel/
+SPAM = re.compile(r'\b(casino|viagra|cialis|porn\w*|escort|payday|bitcoin|crypto|slot gacor|togel|judi online|replica watches)\b', re.I)
+
+
+def revisar_contacto_y_limpieza(rel, texto):
+    for num in re.findall(r'href="https://wa\.me/([^"?/]+)', texto):
+        if not re.fullmatch(r'34\d{9}|message', num):
+            errores.append(f'{rel}: WhatsApp «wa.me/{num}»: tiene que ser wa.me/34 y 9 cifras, sin «+»')
+    for num in re.findall(r'href="tel:([^"]*)"', texto):
+        if not re.fullmatch(r'\+34\d{9}', num):
+            errores.append(f'{rel}: teléfono «tel:{num}» mal escrito (+34 y 9 cifras)')
+    for correo in re.findall(r'href="mailto:([^"?]*)', texto):
+        if not re.fullmatch(r'[\w.+-]+@[\w-]+(\.[\w-]+)+', correo):
+            errores.append(f'{rel}: correo «{correo}» mal escrito')
+    for etiqueta in re.findall(r'<a\b[^>]*href="(?:tel|mailto):[^>]*>', texto):
+        if 'target="_blank"' in etiqueta:
+            errores.append(f'{rel}: enlace de teléfono o correo que abre una pestaña vacía')
+    for host in re.findall(r'<script[^>]*\ssrc=["\'](?:https?:)?//([^/"\']+)', texto):
+        if host not in SCRIPTS_AJENOS_PERMITIDOS:
+            errores.append(f'{rel}: script de otro dominio ({host}); si es legítimo, añadirlo a SCRIPTS_AJENOS_PERMITIDOS')
+    if re.search(r'<meta name=["\']generator["\']', texto):
+        errores.append(f'{rel}: meta generator (pista de la instalación original de WordPress)')
+    fin = texto.rfind('</html>')
+    if fin >= 0 and texto[fin + 7:].strip():
+        errores.append(f'{rel}: hay contenido después de </html>')
+    visible = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', texto, flags=re.S)
+    for m in SPAM.finditer(visible):
+        errores.append(f'{rel}: posible spam: «{m.group(0)}»')
+    for m in re.finditer(r'<(?:div|span|p)[^>]*style="[^"]*(?:display:\s*none|font-size:\s*0|text-indent:\s*-\d{3,})[^"]*"[^>]*>(.{0,300}?)</', texto, re.S):
+        if re.search(r'href="https?://(?!(?:www\.)?espacioteots\.org)', m.group(1)):
+            errores.append(f'{rel}: enlace externo dentro de un bloque oculto (posible spam)')
 
 
 def revisar_json():
@@ -255,6 +366,7 @@ def main():
     for p in sorted(paginas()):
         revisar_pagina(p)
         n += 1
+    revisar_duplicados_seo()
     revisar_json()
     revisar_sitemap()
     revisar_js_propio()
