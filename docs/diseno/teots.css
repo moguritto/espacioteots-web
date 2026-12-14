@@ -386,6 +386,10 @@ a.sala__foto:hover img{transform:scale(1.04)}
 .sitios p{color:var(--marron)}
 .sitios .sitios__vias{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.1rem;color:var(--tinta)}
 
+/* A Coruña (/coworking/coruna/): una sola sala y tres formas de alquilarla */
+.planes--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.planes--tres .plan__precios{min-height:3.2em}
+
 /* ==========================================================================
    Pantallas medianas y pequeñas
    ========================================================================== */

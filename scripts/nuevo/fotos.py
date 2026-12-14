@@ -80,6 +80,7 @@ F.update({
  'coruna-2': (U+'2025/06/Unidad31.jpg',1000,750,.5,.5),
  'coruna-3': (U+'2025/06/Unidad51.png',1000,750,.5,.5),
  'coruna-4': (U+'2025/06/Unidad41ok.png',1000,750,.5,.5),
+ 'coruna-arco': (U+'2025/06/Unidad51.png',600,750,.34,.5),
 })
 tot=0
 for name,(src,w,h,fx,fy) in F.items():
