@@ -3,7 +3,7 @@
 // Levanta un servidor local solo en 127.0.0.1, abre cada página en escritorio y en móvil y falla si:
 //   · algún archivo propio de la web da error (404…);
 //   · la página lanza errores de JavaScript;
-//   · en móvil, una página hecha a mano se sale por los lados (scroll horizontal).
+//   · en móvil, una página se sale por los lados (scroll horizontal).
 // Las peticiones a otros dominios (Google Maps, YouTube…) se bloquean: la prueba no depende de Internet.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -40,7 +40,7 @@ const servidor = http.createServer((q, r) => {
       await p.goto(base + pg, { waitUntil: 'load', timeout: 60000 }).catch(e => fallos.push(`${nombre}: no carga (${e.message.slice(0, 80)})`));
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); }).catch(() => {});
       await p.waitForTimeout(400);
-      if (modo === 'movil' && A_MANO.includes(pg)) {
+      if (modo === 'movil') {
         const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         if (sobra > 1) fallos.push(`${nombre}: se sale ${sobra}px por la derecha en móvil`);
       }

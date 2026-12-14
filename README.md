@@ -44,7 +44,7 @@ bash scripts/pruebas/probar.sh
 Hace dos cosas:
 
 1. **Pruebas estáticas** (`scripts/pruebas/estaticas.py`, solo Python 3): que cada página se pueda leer, que lleve `lang="es"`, que existan los archivos internos enlazados (páginas, imágenes, estilos, scripts) y sus anclas (`#…`), que no haya ids repetidos, que las imágenes tengan `alt`, que los enlaces tengan nombre accesible, que los que abren pestaña nueva lleven `rel="noopener"`, que los `.json` y el JSON-LD sean válidos y que no queden `console.log`. Con `--todo` enseña además los avisos menores de la copia de WordPress.
-2. **Pruebas en navegador** (`scripts/pruebas/navegador.cjs`, Node y [Playwright](https://playwright.dev/) con Chromium): abre las páginas principales en escritorio y en móvil con un servidor local en `127.0.0.1:8097` y falla si algún archivo da error, si hay errores de JavaScript o si una página hecha a mano se sale por los lados en móvil. Las peticiones a otros dominios se bloquean, así que no depende de Internet. Si se le pasa una carpeta (`bash scripts/pruebas/probar.sh /tmp/capturas`) guarda capturas de cada página.
+2. **Pruebas en navegador** (`scripts/pruebas/navegador.cjs`, Node y [Playwright](https://playwright.dev/) con Chromium): abre las páginas principales en escritorio y en móvil con un servidor local en `127.0.0.1:8097` y falla si algún archivo da error, si hay errores de JavaScript o si una página se sale por los lados en móvil. Las peticiones a otros dominios se bloquean, así que no depende de Internet. Si se le pasa una carpeta (`bash scripts/pruebas/probar.sh /tmp/capturas`) guarda capturas de cada página.
 
 Si no está Playwright, la segunda parte se omite. Para instalarlo: `npm i -g playwright && npx playwright install chromium`.
 
