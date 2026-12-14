@@ -398,6 +398,17 @@ a.sala__foto:hover img{transform:scale(1.04)}
 .seccion--lino .sesion{border-bottom-color:var(--lino-2)}
 .sitios-linea{margin:1rem 0 0;color:var(--marron);font-weight:500}
 
+/* Textos legales (/aviso-legal/, /politica-de-privacidad/): portada sin foto y una columna de lectura */
+.portada--texto{padding-bottom:clamp(2rem,1.5rem + 2vw,3.5rem)}
+.portada--texto h1{max-width:none;font-size:clamp(2.5rem,1.3rem + 4.7vw,4.75rem)}
+.portada--texto .entrada{max-width:36em}
+.legal{max-width:46rem}
+.legal h2{margin:clamp(2.25rem,4vw,3.25rem) 0 1rem;padding-top:1.6rem;border-top:1px solid var(--lino-2);font-size:var(--t-h3);font-weight:400;line-height:1.2;letter-spacing:-.005em}
+.legal h2.primero{margin-top:0;padding-top:0;border-top:0}
+.legal .datos{margin-bottom:1.5rem;padding:clamp(1.25rem,3vw,1.9rem) clamp(1.25rem,3vw,2.1rem);border-radius:var(--r);background:var(--lino)}
+.legal .datos p{margin-bottom:.45rem}
+.legal .datos p:last-child{margin-bottom:0}
+
 /* A Coruña (/coworking/coruna/): una sola sala y tres formas de alquilarla */
 .planes--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
 .planes--tres .plan__precios{min-height:3.2em}
