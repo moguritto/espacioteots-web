@@ -11,6 +11,7 @@ Estado a 3 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar un
 | Tipografías alojadas aquí: Fraunces (títulos) e Instrument Sans (texto), licencia OFL | `docs/diseno/letras/` |
 | Fotos ligeras en WebP, sacadas de `wp-content/uploads` | `docs/diseno/fotos/` |
 | Páginas rehechas a mano | Todas: Inicio, `terapias/`, `coworking/`, `coworking/coruna/`, `coworking/tarifas/`, `salas/`, los diez perfiles, `tarifas-2026-manuel/`, `aviso-legal/`, `politica-de-privacidad/` y `404.html` |
+| Página nueva (15-12-2026) | `actividades/` (Actividades y eventos). Ver «La página de Actividades», más abajo |
 | Megamenú, igual en todas las páginas | `scripts/nuevo/menu.py` (lo estampa en la cabecera de cada página) |
 | Herramientas con las que se rehicieron | `scripts/nuevo/` |
 
@@ -34,6 +35,7 @@ Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (e
 - Anclas de Coworking: `espacio`, `ventajas`, `tarifas`, `salas`, `nuestroespacio`, `beneficios`, `referencias`, `equipo`, `contacto`, `ubicacion`, `parking`.
 - Anclas de Salas: `esencia`, `umbral`, `amanecer`, `nido`, `eter`, `contacto`.
 - Anclas de Tarifas: `formas`, `proyecto`, `salas`, `incluido`, `contacto`, `ubicacion`.
+- Anclas de Actividades: `semana`, `propuestas`, `organiza`, `contacto`, `ubicacion`, `parking`. Las direcciones antiguas `/eventos/` y `/events/` redirigen a `/actividades/`.
 - El `<nav class="mega">` de la cabecera: no editarlo a mano en una página; se estampa con `scripts/nuevo/menu.py`.
 - `data-perfil="slug"` en la tarjeta y en los enlaces de cada profesional: `perfiles/activos.js` los oculta si el perfil está en `false`.
 - En cada perfil, las dos líneas `<script>` del principio del `<head>`: si el perfil está en `false`, enseñan la página 404.
@@ -50,10 +52,11 @@ Tarifas: `portada__precios` · `tramos`/`tramo` (+ `--medio`) con `tramo__desde`
 Perfiles: `portada--perfil` · `perfil__que` · `frase` · `par` (+ `--inversa`, `--arriba`) · `partes` · `partida` · `puntos` · `destacado` · `credenciales` · `sedes` · `relacionados`/`relacionado` · `volver` · `titulo-largo` (un título que es una frase larga).
 Inicio: `caminos`/`camino` (las dos puertas, con `camino__precio` y `camino__vias`) · `sitios` con `sitios__vias` · logotipo neutro `docs/diseno/logo-espacio-teots.png`.
 A Coruña: `planes--tres`. Tarifas de un profesional: `sesiones`/`sesion` con `sesion__dura` y `sesion__precio` · `sitios-linea`. Textos legales: `portada--texto` · `legal` con `datos`.
+Actividades: `proxima` (la línea «Lo próximo» de la portada) · `citas` (las `cita` de dos en dos) con `cita__clases` · `propuestas`/`propuesta` con `propuesta__puerta`, `propuesta__foto`, `propuesta__guia`, `propuesta__quien`, `propuesta__cuando`, `propuesta__texto` y `propuesta__vias` · `libre` con `libre__puerta` y `libre__precio`.
 
 ## El megamenú (15-12-2026)
 
-La cabecera de todas las páginas lleva el mismo menú: «Terapias» (enlaces y los diez profesionales, cada uno con su círculo), «Alquiler de salas» (enlaces y las puertas de las cinco salas y de A Coruña, en arco) y «Contacto».
+La cabecera de todas las páginas lleva el mismo menú: «Terapias» (enlaces y los diez profesionales, cada uno con su círculo), «Actividades» (enlace directo a su página, desde el 15-12-2026), «Alquiler de salas» (enlaces y las puertas de las cinco salas y de A Coruña, en arco) y «Contacto».
 
 - No se cambia a mano página por página. Se cambia en `scripts/nuevo/menu.py` (listas `GENTE` y `PUERTAS`, y la plantilla) y se vuelve a estampar: `python3 scripts/nuevo/menu.py docs`. El script solo toca el `<nav class="mega">` de la cabecera; el logotipo y el icono de la sede de cada página se quedan como están.
 - De una página a otra solo varían las rutas, el apartado subrayado (`data-actual`) y «Contacto», que lleva al contacto de la propia página (`#contacto` o `#cita`) y, si no tiene, al de la portada.
@@ -61,8 +64,40 @@ La cabecera de todas las páginas lleva el mismo menú: «Terapias» (enlaces y 
 - Cada profesional lleva `data-perfil`. Para que el menú deje de enseñar a quien esté en `false`, todas las páginas cargan ya `perfiles/activos.js` antes de `teots.js` (el script lo añade donde falte).
 - Piezas: `mega` · `mega__boton` con `mega__rayas` · `mega__lista` · `mega__panel` > `mega__dentro` · `mega__guia` con `mega__titulo` y `mega__enlaces` · `mega__gente` · `mega__puertas` · `mega__nombre` · `mega__que` · `mega__pie` · `mega__suelto` · `mega__redes` con `mega__telefono`. Fotos de las puertas: `menu-*.webp` (en `fotos.py`). Los retratos son los `retrato-*.webp` de Terapias.
 - Al dar de alta a un profesional: añadirlo en `GENTE` (y en Terapias y en `activos.js`) y volver a estampar.
-- Las páginas enlazan `teots.css?v=4` y `teots.js?v=4`. Si un cambio de la hoja o del script necesita que el HTML vaya a juego, subir ese número en todas.
-- Comprobado el 15-12 con Playwright: ratón, clic, teclado, móvil y sin JavaScript (29 pruebas), y las 19 páginas sin desbordes ni errores en móvil, tableta y ordenador.
+- Las páginas enlazan `teots.css?v=5` y `teots.js?v=5` (v=4 hasta la página de Actividades). Si un cambio de la hoja o del script necesita que el HTML vaya a juego, subir ese número en todas.
+- Comprobado el 15-12 con Playwright: ratón, clic, teclado, móvil y sin JavaScript (29 pruebas), y las 19 páginas sin desbordes ni errores en móvil, tableta y ordenador. Repetido ese mismo día con «Actividades» en el menú y 20 páginas: las 29 pruebas pasan y la cabecera cabe desde 861 px.
+
+## La página de Actividades (15-12-2026)
+
+`docs/actividades/index.html`. Encargo de Mannu: «haz tú una muy chula que consideres, que vaya con la web». No añade formas nuevas: usa el arco (la propuesta), el círculo (quien la guía) y un arco de trazos (la puerta libre, hermana del círculo «Puedes ser tú» de Terapias).
+
+Referencias que se miraron ese día (20 webs de eventos): la estructura sale de Mandali (`mandali.org/retreats`), el retrato en círculo sobre la foto, de Esalen, y la línea de «lo próximo», de las webs que abren con su siguiente cita.
+
+Bloques, con sus comentarios `<!-- 1 … 5 -->`:
+
+1. Portada: arco con el círculo de cojines de la Sala Nido y la línea `proxima`. `teots.js` (punto 3, apartado b) cambia el «cada jueves» de su `<span data-cuando>` por la fecha de la próxima cita («hoy» o «el jueves 17 de diciembre»); sin JavaScript queda el texto fijo. Si lo más cercano deja de ser la meditación, cambiar el texto y `data-dia`/`data-fin`.
+2. «Cada semana» (`#semana`): una `cita` por actividad. La que tiene día fijo lleva `data-semanal`, como en Terapias, y escribe sola sus cuatro próximas fechas.
+3. «Talleres, charlas y retiros» (`#propuestas`): una puerta (`<li class="propuesta">`) por propuesta. En el móvil se recorren de lado y asoma la siguiente.
+4. «¿Quieres organizar algo aquí?» (`#organiza`): la puerta libre, que lleva al alquiler.
+5. Contacto (`#contacto`, `#ubicacion`, `#parking`), como en Terapias.
+
+Para añadir una propuesta: copiar un `<li class="propuesta">`, cambiar foto, retrato, nombre, título, la línea `propuesta__cuando`, el texto y el enlace de WhatsApp (con su mensaje ya escrito, `wa.me/34…?text=…`), y poner en `data-perfil` el `slug` de quien la guía: si ese perfil se apaga en `perfiles/activos.js`, la propuesta deja de verse. Las fotos van en `scripts/nuevo/fotos.py` con el prefijo `actividades-` (580 × 725). Con cinco o más puertas, mirar cómo queda la última fila en ordenador.
+
+De dónde sale cada texto (al pie de la letra, sin inventar nada):
+- Meditación: el bloque de Terapias, igual. No se dice quién la guía ni si es gratuita porque la web no lo decía.
+- Yoga: perfil de Barbara Carbajal (sus tres clases con su «Ideal para…», y los círculos de sanación y las formaciones de Reiki de su presentación). No hay horario publicado: el botón le escribe por WhatsApp.
+- Charlas mensuales y retiro «Acompañar en el duelo y la pérdida»: perfil de Elisabet Ros.
+- Taller de relaciones de pareja: perfil de Ana Andrade («Escríbeme y te cuento los detalles»).
+- Descarga psico-corporal: perfil de Manuel Lameiro; «Saber más» lleva a `teots.org/descarga-psico-corporal/`. La frase «Taller donde podrás descubrir identificar tus emociones…» se quedó en «Podrás identificar tus emociones, comprenderlas y liberarlas».
+- Las dos fotos de Elisabet son dos recortes de su foto de las mariposas; la del taller de Ana, su flor de fondo; la de la descarga es `practica-somatica.webp`, que ya existía.
+
+Lo que no tiene todavía:
+- Fechas. Ninguna propuesta tiene día publicado, así que no hay ni lista por meses ni «Ya pasó». Cuando Mannu dé fechas: escribirlas en `propuesta__cuando`, ordenar las puertas por fecha y añadir entonces el título de mes y la retirada automática de lo pasado (hoy no hay nada que se quede viejo: las únicas fechas son las de `data-semanal`, que se calculan solas).
+- Una lista única de actividades. Con seis no hace falta; el bloque de Terapias (que sigue con sus anclas `actividades` y `eventos`, y ahora enlaza aquí) repite a mano la meditación.
+
+Tocado fuera de la página: el megamenú (nuevo apartado y el enlace «Actividades y eventos» del panel de Terapias), el botón «Ver todas las actividades» en Terapias, «Ver actividades» (antes «Ver calendario») en Alquiler de Lugo y de A Coruña, el enlace «Actividades» de Inicio, las redirecciones `/eventos/` y `/events/` y `sitemap.xml`.
+
+Comprobado el 15-12 con Playwright sobre la copia local: fechas en cinco momentos (un martes, un jueves antes y después de la cita, un 31 de diciembre de noche y un jueves de verano), sin JavaScript, con dos perfiles apagados, el menú en ordenador y en móvil y el pasillo de puertas del móvil (16 pruebas); 20 páginas sin desbordes ni errores en móvil, tableta y ordenador; 2.013 enlaces y recursos internos sin roturas.
 
 ## El molde de perfil
 
@@ -147,6 +182,7 @@ Perfil de Mari Alves (3-12-2026, encargo de Mannu: «lee ese audio y mensajes y 
 - Lucía Martínez: su retrato mide 500 px y en el arco se ve algo blando. Pedirle una foto mayor.
 - Política de Privacidad: dice que algunas páginas cargan tipografías de Google y una publicación de Instagram. Ya no es así (las letras están aquí y el mapa solo se carga al pedirlo). El texto legal no se ha tocado: lo decide Mannu.
 - «María Nuñez» va sin tilde en la u en toda la web, salvo en la descripción de su página. Preguntarle cómo lo escribe.
+- Actividades: Mannu tiene que dar día, hora, sala, precio y forma de apuntarse de cada propuesta; quién guía la meditación de los jueves y si es gratuita; y el horario de las clases de Barbara. Con eso se añaden las fechas, el orden por meses y la retirada de lo pasado (ver «La página de Actividades»).
 
 ## Estado al 14-12-2026 (Claude Fable 5.2)
 

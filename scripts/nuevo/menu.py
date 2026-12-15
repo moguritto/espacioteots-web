@@ -10,7 +10,7 @@ se cambia aquí (un profesional nuevo, una sala, un enlace) y se vuelve a ejecut
 
 Lo único que varía de una página a otra:
   · las rutas (prefijo según la carpeta);
-  · el apartado subrayado (Terapias o Alquiler de salas);
+  · el apartado subrayado (Terapias, Actividades o Alquiler de salas);
   · «Contacto»: lleva al contacto de la propia página si lo tiene (#contacto o #cita)
     y, si no, al de la portada.
 
@@ -44,7 +44,7 @@ PUERTAS = [
 
 
 def menu(p, actual, contacto):
-    """p: prefijo hasta docs/ ('' en la portada). actual: 'terapias', 'alquiler' o ''."""
+    """p: prefijo hasta docs/ ('' en la portada). actual: 'terapias', 'actividades', 'alquiler' o ''."""
     gente = ''.join(
         f'                  <li data-perfil="{s}"><a href="{p}{s}/"><img src="{p}diseno/fotos/{f}" alt="" width="320" height="320" loading="lazy">'
         f'<span><span class="mega__nombre">{n}</span><span class="mega__que">{q}</span></span></a></li>\n' for s, n, q, f in GENTE)
@@ -53,6 +53,7 @@ def menu(p, actual, contacto):
         f'<span class="mega__nombre">{n}</span></a></li>\n' for h, n, f in PUERTAS)
     at = ' data-actual' if actual == 'terapias' else ''
     aa = ' data-actual' if actual == 'alquiler' else ''
+    ac = ' data-actual' if actual == 'actividades' else ''
     return f'''<nav class="mega" aria-label="Menú principal">
       <button class="mega__boton" type="button" aria-expanded="false" aria-controls="mega-lista" hidden><span class="mega__rayas" aria-hidden="true"></span>Menú</button>
       <ul class="mega__lista" id="mega-lista">
@@ -67,7 +68,7 @@ def menu(p, actual, contacto):
                   <ul class="mega__enlaces">
                     <li><a href="{p}terapias/#servicios">Prácticas en el espacio</a></li>
                     <li><a href="{p}terapias/#profesionales">Profesionales</a></li>
-                    <li><a href="{p}terapias/#actividades">Actividades y eventos</a></li>
+                    <li><a href="{p}actividades/">Actividades y eventos</a></li>
                   </ul>
                 </div>
                 <ul class="mega__gente">
@@ -76,6 +77,7 @@ def menu(p, actual, contacto):
             </div>
           </details>
         </li>
+        <li><a class="mega__suelto" href="{p}actividades/"{ac}>Actividades</a></li>
         <li>
           <details name="mega">
             <summary{aa}>Alquiler de salas</summary>
@@ -126,6 +128,8 @@ def main(docs):
         p = '../' * rel.count('/')
         if rel.startswith(('coworking/', 'salas/')):
             actual = 'alquiler'
+        elif rel.startswith('actividades/'):
+            actual = 'actividades'
         elif rel in ('', 'aviso-legal/', 'politica-de-privacidad/'):
             actual = ''
         else:

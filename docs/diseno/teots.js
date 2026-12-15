@@ -29,18 +29,33 @@
     if (location.hash === '#coruna') { var prof = d.getElementById('profesionales'); if (prof) prof.scrollIntoView(); }
   }
 
-  /* 3. Cita semanal: escribe las próximas fechas y las enlaza a Google Calendar.
-        <div data-semanal data-dia="4" data-inicio="19:00" data-fin="20:00" data-titulo="…" data-lugar="…" hidden>
-        data-dia: 0 domingo … 4 jueves … 6 sábado. Las horas son de Madrid. */
+  /* 3. Citas semanales. data-dia: 0 domingo … 4 jueves … 6 sábado. Las horas son de Madrid.
+        a) [data-semanal] escribe las próximas fechas y las enlaza a Google Calendar:
+           <div data-semanal data-dia="4" data-inicio="19:00" data-fin="20:00" data-titulo="…" data-lugar="…" hidden>
+        b) [data-proxima] cambia el texto fijo de su <span data-cuando> («cada jueves») por la próxima fecha
+           («hoy» o «el jueves 17 de diciembre»):
+           <p data-proxima data-dia="4" data-fin="20:00">… <span data-cuando>cada jueves</span> …</p> */
+  var siguiente = function (dia, fin) {
+    var m = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (p) { m[p.type] = p.value; });
+    var hoy = Date.UTC(+m.year, +m.month - 1, +m.day), f = new Date(hoy);
+    var yaPaso = (m.hour + ':' + m.minute) >= fin;
+    while (f.getUTCDay() !== dia || (yaPaso && f.getTime() === hoy)) f.setUTCDate(f.getUTCDate() + 1);
+    return { fecha: f, esHoy: f.getTime() === hoy };
+  };
+  d.querySelectorAll('[data-proxima]').forEach(function (caja) {
+    try {
+      var hueco = caja.querySelector('[data-cuando]');
+      if (!hueco) return;
+      var s = siguiente(+caja.dataset.dia, caja.dataset.fin);
+      hueco.textContent = s.esHoy ? 'hoy' : 'el ' + new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(s.fecha).replace(',', '');
+    } catch (e) { /* queda el texto fijo */ }
+  });
   d.querySelectorAll('[data-semanal]').forEach(function (caja) {
     try {
       var dia = +caja.dataset.dia, ini = caja.dataset.inicio, fin = caja.dataset.fin, veces = +(caja.dataset.veces || 4);
-      var m = {};
-      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
-        .formatToParts(new Date()).forEach(function (p) { m[p.type] = p.value; });
-      var f = new Date(Date.UTC(+m.year, +m.month - 1, +m.day));
-      var yaPaso = (m.hour + ':' + m.minute) >= fin;
-      while (f.getUTCDay() !== dia || (yaPaso && f.getTime() === Date.UTC(+m.year, +m.month - 1, +m.day))) f.setUTCDate(f.getUTCDate() + 1);
+      var f = siguiente(dia, fin).fecha;
       var dos = function (n) { return (n < 10 ? '0' : '') + n; };
       var texto = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', day: 'numeric', month: 'long' });
       var largo = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });

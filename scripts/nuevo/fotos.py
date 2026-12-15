@@ -4,7 +4,7 @@ import sys,os
 from PIL import Image,ImageOps
 D,OUT=sys.argv[1],sys.argv[2]
 U='wp-content/uploads/'
-# nombre: (origen, ancho, alto, foco_x, foco_y)   foco = punto que debe quedar centrado (0..1)
+# nombre: (origen, ancho, alto, foco_x, foco_y[, parte])   foco = punto que debe quedar centrado (0..1)
 F={
  'portada-terapias':  (U+'2025/06/IMG_3822filter.jpg',860,1075,.40,.5),
  'portada-coworking': (U+'2025/05/landing02.jpg',860,1075,.33,.5),
@@ -118,13 +118,24 @@ F.update({
  'menu-eter':     (U+'2025/06/SalaEter-02-1.jpg',240,320,.62,.5),
  'menu-coruna':   (U+'2025/06/Unidad31.jpg',240,320,.56,.5),
 })
+# --- Actividades (diciembre de 2026): el círculo de cojines de la Sala Nido en la portada y una foto por propuesta.
+#     La meditación y la descarga psico-corporal usan las que ya había: practica-meditacion y practica-somatica.
+F.update({
+ 'actividades-portada': (U+'2025/06/SalaNido-02-1.jpg',860,1075,.505,.6,.87),   # acercada: deja fuera la rejilla del techo
+ 'actividades-yoga':    (U+'2026/02/Barbara-Carbajal-3-1.jpeg',580,725,.5,.5),
+ 'actividades-charlas': ('perfiles/img/elisabet-mariposas.webp',580,725,.4,.5),
+ 'actividades-retiro':  ('perfiles/img/elisabet-mariposas.webp',580,725,.82,.5),
+ 'actividades-pareja':  (U+'2026/06/Picture1.png',580,725,.25,.5),
+})
 tot=0
-for name,(src,w,h,fx,fy) in F.items():
+for name,v in F.items():
+    src,w,h,fx,fy=v[:5]; z=v[5] if len(v)>5 else 1   # sexto valor, opcional: parte de la foto que se aprovecha (menos de 1 acerca)
     im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')
     fondo=Image.new('RGBA',im.size,(255,255,255,255)); fondo.alpha_composite(im); im=fondo.convert('RGB')   # lo transparente, sobre blanco
     W,H=im.size; r=w/h
     if W/H>r: cw,ch=int(round(H*r)),H
     else: cw,ch=W,int(round(W/r))
+    if z<1: cw,ch=int(round(cw*z)),int(round(ch*z))
     x=min(max(0,int(round(fx*W-cw/2))),W-cw); y=min(max(0,int(round(fy*H-ch/2))),H-ch)
     im=im.crop((x,y,x+cw,y+ch))
     if cw>w: im=im.resize((w,h),Image.LANCZOS)

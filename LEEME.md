@@ -26,3 +26,6 @@ Copia **calcada** de espacioteots.org (26/10/2026): es la web original de WordPr
 
 Desde el 14-12-2026 todas las páginas están escritas a mano con una hoja de estilo común
 (`docs/diseno/`); ninguna es ya la copia de WordPress. Antes de tocarlas, leer `DISENO.md`.
+
+El 15-12-2026 se añadió `docs/actividades/` (Actividades y eventos). Cómo añadir una propuesta
+o una cita semanal está en `DISENO.md`, apartado «La página de Actividades».
