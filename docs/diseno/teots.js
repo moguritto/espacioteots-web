@@ -1,4 +1,4 @@
-/* Espacio Teots · comportamiento común de las páginas nuevas.
+/* Espacio Teots · comportamiento común de todas las páginas.
    Todo es un añadido: sin JavaScript la página se lee entera. */
 (function () {
   'use strict';
@@ -102,4 +102,65 @@
     };
     pase.addEventListener('scroll', poner, { passive: true }); poner();
   });
+
+  /* 6. Megamenú. Sin esto, cada apartado se abre y se cierra con un clic (son <details>).
+        Aquí: se abre al pasar el ratón, un clic lo deja fijo, Escape o un clic fuera lo cierran
+        y, en pantallas pequeñas, el botón «Menú» abre la hoja con todo. */
+  var mega = d.querySelector('.mega');
+  if (mega) {
+    var cab = mega.closest('.cabecera'), boton = mega.querySelector('.mega__boton');
+    var apartados = [].slice.call(mega.querySelectorAll('details'));
+    var estrecho = window.matchMedia('(max-width:53.75rem)');
+    var cerrar = function (menos) {
+      apartados.forEach(function (x) { if (x !== menos) { x.open = false; x.fijo = false; } });
+    };
+    var hoja = function (abrir) {
+      if (abrir) { mega.style.setProperty('--mega-alto', cab.offsetHeight + 'px'); mega.setAttribute('data-abierto', ''); }
+      else mega.removeAttribute('data-abierto');
+      d.documentElement.classList.toggle('mega-abierto', !!abrir);
+      if (boton) boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    };
+    mega.classList.add('mega--js');
+    apartados.forEach(function (x) {
+      var espera, titulo = x.querySelector('summary');
+      x.addEventListener('toggle', function () { if (x.open) cerrar(x); });
+      x.addEventListener('pointerenter', function (ev) {
+        if (ev.pointerType !== 'mouse' || estrecho.matches) return;
+        clearTimeout(espera);
+        espera = setTimeout(function () { if (!x.open) { x.open = true; x.fijo = false; } }, 80);
+      });
+      x.addEventListener('pointerleave', function (ev) {
+        if (ev.pointerType !== 'mouse' || estrecho.matches) return;
+        clearTimeout(espera);
+        espera = setTimeout(function () { if (!x.fijo) x.open = false; }, 240);
+      });
+      /* Con ratón, el clic sobre un apartado ya abierto por el paso del ratón lo deja fijo en vez de cerrarlo. */
+      titulo.addEventListener('click', function (ev) {
+        if (estrecho.matches || ev.detail === 0) return;
+        clearTimeout(espera);
+        if (x.open && !x.fijo) { ev.preventDefault(); x.fijo = true; }
+        else if (!x.open) x.fijo = true;
+      });
+      x.addEventListener('focusout', function (ev) {
+        if (estrecho.matches || x.fijo) return;
+        if (ev.relatedTarget && !x.contains(ev.relatedTarget)) x.open = false;
+      });
+    });
+    d.addEventListener('click', function (ev) {
+      if (!mega.contains(ev.target)) { cerrar(); if (!cab.contains(ev.target)) hoja(false); }
+      else if (ev.target.closest('a')) { cerrar(); hoja(false); }
+    });
+    d.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var abierto = apartados.filter(function (x) { return x.open; })[0];
+      if (abierto) { cerrar(); abierto.querySelector('summary').focus(); }
+      else if (mega.hasAttribute('data-abierto')) { hoja(false); if (boton) boton.focus(); }
+    });
+    if (boton) {
+      boton.hidden = false;
+      boton.addEventListener('click', function () { cerrar(); hoja(!mega.hasAttribute('data-abierto')); });
+    }
+    var alCambiar = function () { cerrar(); hoja(false); };
+    if (estrecho.addEventListener) estrecho.addEventListener('change', alCambiar); else if (estrecho.addListener) estrecho.addListener(alCambiar);
+  }
 })();

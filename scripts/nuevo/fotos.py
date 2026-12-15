@@ -109,6 +109,15 @@ F.update({
 F.update({
  'tarifas-2026-manuel-fondo': (U+'2021/10/pexels-pixabay-48794-1024x687.jpg',1600,900,.5,.5),
 })
+# --- Megamenú (diciembre de 2026): las puertas de las salas, en pequeño
+F.update({
+ 'menu-esencia':  (U+'2025/06/SalaEsencia-04-1.jpg',240,320,.42,.5),
+ 'menu-umbral':   (U+'2025/06/SalaUmbral-01-1.jpg',240,320,.55,.5),
+ 'menu-amanecer': (U+'2025/06/SalaAmanecer-04-1.jpg',240,320,.38,.5),
+ 'menu-nido':     (U+'2025/06/SalaNido-03-1.jpg',240,320,.45,.5),
+ 'menu-eter':     (U+'2025/06/SalaEter-02-1.jpg',240,320,.62,.5),
+ 'menu-coruna':   (U+'2025/06/Unidad31.jpg',240,320,.56,.5),
+})
 tot=0
 for name,(src,w,h,fx,fy) in F.items():
     im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')

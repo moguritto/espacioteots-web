@@ -11,6 +11,7 @@ Estado a 3 de diciembre de 2026. Lo lee cualquier IA o persona antes de tocar un
 | Tipografías alojadas aquí: Fraunces (títulos) e Instrument Sans (texto), licencia OFL | `docs/diseno/letras/` |
 | Fotos ligeras en WebP, sacadas de `wp-content/uploads` | `docs/diseno/fotos/` |
 | Páginas rehechas a mano | Todas: Inicio, `terapias/`, `coworking/`, `coworking/coruna/`, `coworking/tarifas/`, `salas/`, los diez perfiles, `tarifas-2026-manuel/`, `aviso-legal/`, `politica-de-privacidad/` y `404.html` |
+| Megamenú, igual en todas las páginas | `scripts/nuevo/menu.py` (lo estampa en la cabecera de cada página) |
 | Herramientas con las que se rehicieron | `scripts/nuevo/` |
 
 Desde el 14-12-2026 ninguna página visible es ya la copia de WordPress (Elementor): solo quedan las redirecciones y `wp-content/uploads`, de donde salen las fotos. La copia de cada página queda en el historial de git (hasta el commit d8457fc). Mismas direcciones, mismas anclas.
@@ -33,6 +34,7 @@ Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (e
 - Anclas de Coworking: `espacio`, `ventajas`, `tarifas`, `salas`, `nuestroespacio`, `beneficios`, `referencias`, `equipo`, `contacto`, `ubicacion`, `parking`.
 - Anclas de Salas: `esencia`, `umbral`, `amanecer`, `nido`, `eter`, `contacto`.
 - Anclas de Tarifas: `formas`, `proyecto`, `salas`, `incluido`, `contacto`, `ubicacion`.
+- El `<nav class="mega">` de la cabecera: no editarlo a mano en una página; se estampa con `scripts/nuevo/menu.py`.
 - `data-perfil="slug"` en la tarjeta y en los enlaces de cada profesional: `perfiles/activos.js` los oculta si el perfil está en `false`.
 - En cada perfil, las dos líneas `<script>` del principio del `<head>`: si el perfil está en `false`, enseñan la página 404.
 - `data-ciudad="lugo"`, `"coruna"` o `"lugo coruna"` en cada tarjeta de Profesionales.
@@ -40,7 +42,7 @@ Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (e
 
 ## Piezas (clases)
 
-Comunes: `cabecera` · `portada` con `arco` y `amanecer` · `seccion` (+ `--lino`, `--seguida`) · `cab` · `contacto` · `pie` · `boton` (+ `boton--sol`) · `enlace` · `nota`.
+Comunes: `cabecera` con el megamenú `mega` · `portada` con `arco` y `amanecer` · `seccion` (+ `--lino`, `--seguida`) · `cab` · `contacto` · `pie` · `boton` (+ `boton--sol`) · `enlace` · `nota`.
 Terapias: `practicas`/`practica` · `filtro-ciudad` · `equipo`/`persona` · `cita` · `mosaico`.
 Coworking: `ventajas` · `planes`/`plan` · `salas`/`sala` · `comparativa` · `opiniones`/`opinion` · `duo`.
 Salas: `portada--salas` con `puertas`/`puerta` · `estancia` (+ `--inversa`) · `pase-caja` > `pase` · `rasgos`.
@@ -48,6 +50,19 @@ Tarifas: `portada__precios` · `tramos`/`tramo` (+ `--medio`) con `tramo__desde`
 Perfiles: `portada--perfil` · `perfil__que` · `frase` · `par` (+ `--inversa`, `--arriba`) · `partes` · `partida` · `puntos` · `destacado` · `credenciales` · `sedes` · `relacionados`/`relacionado` · `volver` · `titulo-largo` (un título que es una frase larga).
 Inicio: `caminos`/`camino` (las dos puertas, con `camino__precio` y `camino__vias`) · `sitios` con `sitios__vias` · logotipo neutro `docs/diseno/logo-espacio-teots.png`.
 A Coruña: `planes--tres`. Tarifas de un profesional: `sesiones`/`sesion` con `sesion__dura` y `sesion__precio` · `sitios-linea`. Textos legales: `portada--texto` · `legal` con `datos`.
+
+## El megamenú (15-12-2026)
+
+La cabecera de todas las páginas lleva el mismo menú: «Terapias» (enlaces y los diez profesionales, cada uno con su círculo), «Alquiler de salas» (enlaces y las puertas de las cinco salas y de A Coruña, en arco) y «Contacto».
+
+- No se cambia a mano página por página. Se cambia en `scripts/nuevo/menu.py` (listas `GENTE` y `PUERTAS`, y la plantilla) y se vuelve a estampar: `python3 scripts/nuevo/menu.py docs`. El script solo toca el `<nav class="mega">` de la cabecera; el logotipo y el icono de la sede de cada página se quedan como están.
+- De una página a otra solo varían las rutas, el apartado subrayado (`data-actual`) y «Contacto», que lleva al contacto de la propia página (`#contacto` o `#cita`) y, si no tiene, al de la portada.
+- Va escrito en el HTML (regla 1 del editor). Cada apartado es un `<details name="mega">`: sin JavaScript se abre y se cierra con un clic. `teots.js` (punto 6) añade el paso del ratón, el clic que lo deja fijo, Escape, el clic fuera y, por debajo de 53.75rem, el botón «Menú», que abre una hoja a toda pantalla con los apartados plegados, el teléfono y las redes.
+- Cada profesional lleva `data-perfil`. Para que el menú deje de enseñar a quien esté en `false`, todas las páginas cargan ya `perfiles/activos.js` antes de `teots.js` (el script lo añade donde falte).
+- Piezas: `mega` · `mega__boton` con `mega__rayas` · `mega__lista` · `mega__panel` > `mega__dentro` · `mega__guia` con `mega__titulo` y `mega__enlaces` · `mega__gente` · `mega__puertas` · `mega__nombre` · `mega__que` · `mega__pie` · `mega__suelto` · `mega__redes` con `mega__telefono`. Fotos de las puertas: `menu-*.webp` (en `fotos.py`). Los retratos son los `retrato-*.webp` de Terapias.
+- Al dar de alta a un profesional: añadirlo en `GENTE` (y en Terapias y en `activos.js`) y volver a estampar.
+- Las páginas enlazan `teots.css?v=4` y `teots.js?v=4`. Si un cambio de la hoja o del script necesita que el HTML vaya a juego, subir ese número en todas.
+- Comprobado el 15-12 con Playwright: ratón, clic, teclado, móvil y sin JavaScript (29 pruebas), y las 19 páginas sin desbordes ni errores en móvil, tableta y ordenador.
 
 ## El molde de perfil
 
