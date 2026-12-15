@@ -19,6 +19,7 @@ Copia **calcada** de espacioteots.org (26/10/2026): es la web original de WordPr
 
 - `scripts/calcada/build.py`: genera `docs/` desde el ZIP de Simply Static (`python3 build.py ZIPDIR OUTDIR extra.txt`). Quita PixelYourSite y Google, cambia el feed de Instagram por un enlace, arregla los teléfonos mal enlazados, convierte las direcciones a relativas (sirve en github.io/espacioteots-web/ y en el dominio) y crea redirecciones desde direcciones antiguas.
 - `scripts/calcada/test.cjs`: abre todas las páginas con Playwright y lista los archivos que faltan; `extra.txt` son los archivos que Elementor carga a demanda.
+- `scripts/nuevo/amanecer.py`: los rayos de la portada de Inicio. `python3 -I scripts/nuevo/amanecer.py docs` los vuelve a escribir en `docs/index.html` (ver `DISENO.md`).
 - `scripts/nuevo/menu.py`: el megamenú de la cabecera. Se cambia ahí y se estampa en todas las páginas con `python3 scripts/nuevo/menu.py docs` (ver `DISENO.md`).
 - `scripts/` y `contenido/` (resto): herramientas de la primera copia (reconstruida), ya sustituida. Se conservan como referencia.
 

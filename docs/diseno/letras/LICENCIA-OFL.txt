@@ -1,5 +1,6 @@
-Las dos tipografías de esta carpeta se distribuyen con la SIL Open Font License 1.1.
+Las tipografías de esta carpeta se distribuyen con la SIL Open Font License 1.1.
 fraunces-suave.woff2: Fraunces (ejes SOFT=100 y WONK=0 fijados, pesos 300-600).
+fraunces-suave-cursiva.woff2: Fraunces Italic (ejes SOFT=100 y WONK=0 fijados, pesos 300-600, las mismas letras que la redonda).
 instrument-sans.woff2: Instrument Sans (pesos 400-700, ancho 80-100).
 
 ===== Fraunces =====
