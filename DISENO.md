@@ -124,6 +124,27 @@ Comprobado (servidor local y Playwright, solo Chromium)
 - Enlaces y anclas nuevos de Inicio.
 - No se ha podido mirar en Safari (aquí no hay WebKit): conviene abrir Inicio y Terapias en el iPhone.
 
+## Mejoras del 16-12-2026 (Claude Fable 5.2)
+
+Encargo de Mannu: «ve haciendo las mejoras» de la lista «Mejoras propuestas, por importancia» del 14-12. Hecho lo que no dependía de nadie más:
+
+- **Código postal de A Coruña: 15005** en las siete páginas que lo dan (antes, cinco decían 15003). Rúa Pozo figura en 15005 en el callejero consultado (realadvisor.es) y es lo que ya ponían Rocío y Elisabet. Si el contrato de Mannu dice 15003, volver atrás.
+- **Política de Privacidad**: la frase sobre tipografías de Google y una publicación de Instagram se cambió por lo que pasa hoy (nada de otras empresas al abrir; el mapa de Google, solo al pulsar «Ver el mapa»). Fecha de actualización: 16-12-2026. Comprobado antes: ninguna de las 20 páginas, ni la hoja, cargan nada de fuera al abrirse.
+- **Perfil de Manuel**: «digitalización del libro “Un puente a la realidad”» ya no es un enlace de descarga directa desde Google Drive; el texto sigue igual.
+- **Alquiler**: la Sala Nido tiene su propia descripción (sale de la página de Salas); «Perfecta para pláticas y entrevistas» queda solo en Éter.
+- **WhatsApp con el mensaje ya escrito** en el contacto de Alquiler, de A Coruña y de Salas, y un botón «Escríbenos por WhatsApp» en los dos primeros (Tarifas ya lo tenía).
+- **Datos de negocio para Google** (`LocalBusiness`, JSON-LD) en Inicio (Lugo y A Coruña), Terapias, Alquiler y A Coruña: nombre, dirección, teléfono, correo, mapa y redes. Sin horario ni valoraciones, porque no hay dato comprobado.
+- **Imagen para compartir**: `docs/diseno/compartir.jpg` (1200 × 630), hecha con la portada de Inicio (logotipo, titular y arco con los rayos). Es la imagen de Inicio en WhatsApp y redes; las demás páginas conservan su foto.
+
+No se hizo, y por qué:
+- Lenguaje sanitario de los perfiles de Hayat («tratamiento integral de las patologías» y las listas de enfermedades, hasta «neurológicos y oncológicos») y de Rocío («cirugía astral»): revisado y con propuesta de cambio, pero son textos suyos. Falta el sí de Mannu y el de ellas.
+- Precios: `teots.org/contacto/` dice «Sesiones: 1 h · 60 €» y «Primera sesión: 1 h 30 min · 80 €»; aquí, `tarifas-2026-manuel/` dice otra cosa (inicial 2 h 90 €, profunda 1 h 20 min 70 €, extendida 1 h 40 min 80 €, breve 45 min 50 €). teots.org es otro repositorio y lo lleva otra sesión. Allí el código postal de A Coruña sigue en 15003.
+- Analítica sin cookies: hace falta abrir una cuenta; lo decide Mannu.
+- Logo «COWORKING»: hace falta el archivo original o saber la tipografía de «RENT».
+- Fotos de más resolución, reseña propia de A Coruña, duración de la sesión de Mari Alves y cómo escribe su apellido María: dependen de otras personas.
+- Borrar los restos de WordPress (`docs/wp-content` pesa 51 MB, con las fotos en uso dentro) y la versión en gallego: sin empezar.
+- Si GitHub Pages fuerza HTTPS: no se pudo consultar desde aquí.
+
 ## El molde de perfil
 
 `docs/manuel-lameiro/index.html` es el molde de los otros nueve perfiles (los nueve están ya hechos con él). Lleva comentarios `<!-- 1 … 9 -->` con sus bloques:
@@ -204,14 +225,11 @@ Perfil de Mari Alves (3-12-2026, encargo de Mannu: «lee ese audio y mensajes y 
 - Mannu tiene que decir: si «169 €» y «9 €» llevan IVA, y si en A Coruña la tarjeta «Sala completa» (169 €) se enseña en todos los tamaños o se quita (hoy solo se ve en tableta).
 - Logo: Mannu quiere «COWORKING» en lugar de «RENT» en toda la web (`wp-content/uploads/2025/06/Logo_Rent-Marron.png` y sus textos alternativos «Espacio Teots Rent»). Aplazado por él el 1-12-2026.
 - Sala Amanecer: «dos áreas separadas por un blindaje». Parece una errata (¿biombo?).
-- Sala Nido y Sala Éter comparten descripción en Coworking («Perfecta para pláticas y entrevistas»).
-- El perfil de Manuel enlaza a una descarga de Google Drive del libro «Un puente a la realidad»: ya salía en la auditoría del 9-11.
-- Código postal de A Coruña: Inicio, Tarifas, A Coruña, el perfil de Manuel y sus tarifas dicen 15003; los perfiles de Rocío y Elisabet, 15005. Mannu tiene que decir cuál es.
 - Ana Andrade: el «Taller grupal: Relaciones de pareja» enlazaba a su propia página. Ahora es una línea en su banda de cita; falta saber si sigue en pie y sus fechas.
 - Lucía Martínez: su retrato mide 500 px y en el arco se ve algo blando. Pedirle una foto mayor.
-- Política de Privacidad: dice que algunas páginas cargan tipografías de Google y una publicación de Instagram. Ya no es así (las letras están aquí y el mapa solo se carga al pedirlo). El texto legal no se ha tocado: lo decide Mannu.
 - «María Nuñez» va sin tilde en la u en toda la web, salvo en la descripción de su página. Preguntarle cómo lo escribe.
 - Actividades: solo se anuncia lo real (regla del 16-12). Falta que Mannu diga si alguna de estas cosas se está haciendo, para volver a ponerla: la meditación de los jueves, las charlas mensuales online y el retiro de Elisabet, el taller de pareja de Ana y la Descarga psico-corporal. Y el horario de las clases de Barbara.
+- (16-12) Lo que quedó sin hacer de la lista de mejoras, con su porqué, está en «Mejoras del 16-12-2026».
 
 ## Estado al 14-12-2026 (Claude Fable 5.2)
 
