@@ -1,7 +1,8 @@
 /* ==========================================================================
    ESPACIO TEOTS · hoja de estilo común (noviembre 2026)
    La usan todas las páginas (Inicio, Terapias, Coworking, A Coruña, Salas, Tarifas, perfiles, textos legales). Guía: DISENO.md, en la raíz del repositorio.
-   Diciembre 2026: el amanecer queda solo en Inicio, las demás portadas llevan un aro, y la cursiva de Fraunces es el acento de los títulos.
+   Diciembre 2026: el amanecer queda solo en Inicio; las demás portadas llevan el arco con órbitas, como la Enciclopedia
+   de APDER. La cursiva de Fraunces es el acento de los títulos.
 
    Los colores salen del propio centro:
      cal      paredes blancas            fondo de la página
@@ -138,11 +139,29 @@ strong{font-weight:600}
 .portada--larga h1{max-width:13ch;font-size:clamp(2.5rem,1.3rem + 4.7vw,4.75rem)}
 .portada .entrada{margin-top:1.75rem;max-width:25em}
 .portada__otra{margin-top:1.5rem;font-size:var(--t-peq);color:var(--marron)}
-.portada__imagen{--arco:clamp(15rem,31vw,29.5rem);position:relative;width:var(--arco);margin-left:calc(var(--arco)*.2);margin-right:clamp(.75rem,2vw,1.5rem)}
+.portada__imagen{--arco:clamp(15rem,31vw,29.5rem);position:relative;width:var(--arco);margin-left:clamp(1rem,4vw,4rem);margin-right:clamp(.75rem,2vw,1.5rem)}
 .arco{position:relative;z-index:1;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--lino)}
 .arco img{width:100%;height:100%;object-fit:cover}
-/* El arco de cada portada lleva un aro fino, como el de los retratos en círculo. */
-.portada__imagen::before{content:"";position:absolute;z-index:0;inset:-.7rem;border:1px solid var(--yute);border-radius:999px 999px calc(var(--r) + .7rem) calc(var(--r) + .7rem);pointer-events:none}
+
+/* ---------- Las órbitas: el arco de cada portada, como las fotos de la Enciclopedia de APDER ----------
+   Todas las portadas con foto salvo Inicio. Alrededor del arco: un aro pegado (la sombra del propio arco), una órbita fina
+   y otra de puntos, abiertas por abajo como un umbral. En Terapias, Alquiler, Tarifas, A Coruña y Actividades
+   (<figure class="portada__imagen orbitas">) lo acompañan dos fotos pequeñas en círculo (.satelite), dos destellos
+   (.chispa) y un pie en cursiva que nombra las tres fotos. Los perfiles llevan solo el arco y sus órbitas. */
+.portada__imagen{--arco:clamp(14rem,26vw,24rem);position:relative;width:var(--arco);margin:calc(var(--arco)*.16) calc(var(--arco)*.26) 0 calc(var(--arco)*.3)}
+.portada__imagen > .arco{box-shadow:0 0 0 .45rem var(--cal),0 0 0 calc(.45rem + 1px) rgba(169,138,88,.8)}
+.portada__imagen::before,.portada__imagen::after{content:"";position:absolute;z-index:0;bottom:0;border:1px solid rgba(169,138,88,.55);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.portada__imagen::before{top:-7%;left:-10%;right:-10%}
+.portada__imagen::after{top:-14%;left:-20%;right:-20%;border-style:dotted;border-color:rgba(201,140,34,.7)}
+.satelite{position:absolute;z-index:2;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--lino);box-shadow:0 0 0 .4rem var(--cal),0 0 0 calc(.4rem + 1px) rgba(169,138,88,.8)}
+.satelite img{width:100%;height:100%;object-fit:cover}
+.satelite--a{width:34%;top:-4%;right:-27%}
+.satelite--b{width:27%;bottom:14%;left:-25%}
+.chispa{position:absolute;z-index:2;width:1.3rem;height:1.3rem;fill:none;stroke:var(--sol-2);stroke-width:1.3;stroke-linejoin:round;overflow:visible}
+.chispa--a{top:-16%;left:3%}
+.chispa--b{bottom:-.4rem;right:-17%;width:.95rem;height:.95rem}
+.orbitas{margin-bottom:3.25rem}
+.orbitas figcaption{position:absolute;left:-30%;right:-30%;bottom:-3rem;text-align:center;font:italic 340 1.08rem/1.3 var(--serif);color:var(--marron)}
 
 /* ---------- El amanecer: solo en la portada de Inicio (.portada--inicio) ----------
    El sol sale una vez, a la entrada. Las demás páginas llevan el <svg class="amanecer"> escrito, pero no se enseña.
@@ -152,7 +171,8 @@ strong{font-weight:600}
 .portada--inicio{padding-top:clamp(1.25rem,.5rem + 2.5vw,2.75rem)}
 .portada--inicio h1{max-width:none;font-size:clamp(min(2.5rem,11.2vw),.2rem + 5.6vw,4.6rem)}
 .portada--inicio .portada__imagen{--arco:clamp(15rem,28vw,25.25rem);margin:calc(var(--arco)*.3) calc(var(--arco)*.3) 0}
-.portada--inicio .portada__imagen::before{content:none}
+.portada--inicio .portada__imagen::before,.portada--inicio .portada__imagen::after{content:none}
+.portada--inicio .portada__imagen > .arco{box-shadow:none}
 .portada--inicio .amanecer{display:block;position:absolute;z-index:0;left:-30%;top:-24%;width:160%;height:125.6%;max-width:none;pointer-events:none;overflow:visible}
 .amanecer line{stroke:var(--rayo);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:nacer 1.15s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i)*34ms)}
 @keyframes nacer{to{stroke-dashoffset:0}}
@@ -452,6 +472,15 @@ a.sala__foto:hover img{transform:scale(1.04)}
 .alma__voz{margin:clamp(2rem,4vw,2.75rem) 0 0}
 .alma__voz blockquote{margin:0;font:340 1.2rem/1.42 var(--serif);font-style:italic}
 .alma__voz figcaption{margin-top:.7rem;font-size:var(--t-peq);opacity:.78}
+/* Quienes trabajan aquí: tres reseñas con la cara de quien las firma */
+.voces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem clamp(1.5rem,4vw,3.5rem)}
+.voz{display:flex;flex-direction:column;padding-top:1.75rem;border-top:1px solid var(--yute)}
+.voz blockquote{margin:0 0 1.75rem;font:340 clamp(1.15rem,1.08rem + .35vw,1.35rem)/1.45 var(--serif);text-wrap:pretty}
+.voz__quien{display:flex;align-items:center;gap:1rem;margin-top:auto;text-decoration:none}
+.voz__quien img{flex:none;width:3.6rem;height:3.6rem;border-radius:50%;object-fit:cover;outline:1px solid var(--yute);outline-offset:.25rem;transition:outline-offset .3s ease,outline-color .3s}
+.voz__quien:hover img{outline-offset:.45rem;outline-color:var(--sol-2)}
+.voz__quien span{color:var(--marron);font-size:.95rem;line-height:1.35}
+.voz__quien strong{display:block;color:var(--tinta);font:400 1.15rem/1.2 var(--serif)}
 .sitios h3{margin-bottom:.8rem}
 .sitios p{color:var(--marron)}
 .sitios .sitios__vias{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.1rem;color:var(--tinta)}
@@ -568,9 +597,13 @@ a.sala__foto:hover img{transform:scale(1.04)}
   .mega-abierto,.mega-abierto body{overflow:hidden}
   .portada__rejilla{grid-template-columns:minmax(0,1fr)}
   .portada h1,.portada--larga h1{max-width:12ch}
-  .portada__imagen{justify-self:center;width:min(66%,21rem);margin:3.5rem 0 0}
+  .portada__imagen{--arco:min(54%,18rem);justify-self:center;margin:calc(var(--arco)*.16 + 3rem) 0 0}
+  .orbitas{margin-bottom:3.5rem}
+  .orbitas figcaption{left:-45%;right:-45%;font-size:.98rem}
   .portada--inicio{padding-top:clamp(2.5rem,1rem + 6vw,6rem)}
   .portada--inicio h1{max-width:12ch}
+  .voces{grid-template-columns:minmax(0,1fr);gap:0}
+  .voz{padding-bottom:2rem}
   .portada--inicio .portada__imagen{--arco:min(58vw,20rem);width:var(--arco);margin:calc(var(--arco)*.3 + 1.75rem) 0 0}
   .alma__rejilla{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "texto" "lado"}
   .alma__principios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}
@@ -590,7 +623,8 @@ a.sala__foto:hover img{transform:scale(1.04)}
   .persona{width:calc(50% - .5rem)}
   .persona__foto{width:7.75rem;height:7.75rem}
   .persona h3{font-size:1.25rem}
-  .persona__vias a{width:2.35rem;height:2.35rem}
+  .persona__vias a{width:2.75rem;height:2.75rem}
+  .persona__vias a:nth-child(n+3){display:none}   /* el resto de redes está en el perfil */
   .cita{grid-template-columns:5.5rem minmax(0,1fr)}
   .mosaico figure,.mosaico figure:nth-child(2),.mosaico figure:nth-child(3){grid-column:span 6;aspect-ratio:1}
   .mosaico figure:nth-child(1),.mosaico figure:nth-child(6){grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
@@ -675,6 +709,16 @@ a.sala__foto:hover img{transform:scale(1.04)}
   .propuesta{flex:0 0 74%;scroll-snap-align:start}
   .libre{grid-template-columns:minmax(0,1fr)}
   .libre__puerta{width:8.5rem}
+}
+/* WhatsApp a mano en las páginas de alquiler (Alquiler, A Coruña, Tarifas y Salas): solo en pantallas pequeñas,
+   donde la página es larga y el contacto queda lejos. Se esconde con el menú abierto. */
+.wa-flota{display:none}
+@media (max-width:53.75rem){
+  .wa-flota{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--pasillo);color:var(--cal);box-shadow:0 .6rem 1.4rem -.4rem rgba(15,56,60,.6);text-decoration:none}
+  .wa-flota .ico{width:1.65rem;height:1.65rem}
+  .wa-flota:focus-visible{outline-color:var(--sol)}
+  .mega-abierto .wa-flota{display:none}
+  .pie{padding-bottom:5.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

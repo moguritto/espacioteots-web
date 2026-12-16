@@ -1,6 +1,6 @@
 # Diseño nuevo de espacioteots.org
 
-Estado a 15 de diciembre de 2026 (último cambio: «El alma y el amanecer», más abajo). Lo lee cualquier IA o persona antes de tocar una página nueva.
+Estado a 15 de diciembre de 2026 (último cambio: «Órbitas, sliders y lo que quedaba», 16-12, más abajo). Lo lee cualquier IA o persona antes de tocar una página nueva.
 
 ## Qué hay
 
@@ -20,7 +20,7 @@ Desde el 14-12-2026 ninguna página visible es ya la copia de WordPress (Element
 
 ## La idea visual
 
-Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (el marrón del logotipo), yute (alfombras), sol (los lienzos de la Sala Amanecer) y pasillo (la pared turquesa). Las formas: arco para lo que se practica y para las puertas de las salas, círculo para las personas en los listados, esquinas suaves para las fotos de sala. El único gesto llamativo es el amanecer: rayos que nacen detrás del arco. Sale una sola vez, en la portada de Inicio; en las demás portadas el arco lleva un aro fino, como el de los retratos en círculo. La cursiva de Fraunces es el acento de los títulos: una o dos palabras, no más. No añadir más adornos.
+Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (el marrón del logotipo), yute (alfombras), sol (los lienzos de la Sala Amanecer) y pasillo (la pared turquesa). Las formas: arco para lo que se practica y para las puertas de las salas, círculo para las personas en los listados, esquinas suaves para las fotos de sala. El único gesto llamativo es el amanecer: rayos que nacen detrás del arco. Sale una sola vez, en la portada de Inicio. Las demás portadas llevan el arco con órbitas, como las fotos de la Enciclopedia de APDER: dos líneas finas abiertas por abajo y, en las páginas principales, dos fotos pequeñas en círculo, dos destellos y un pie en cursiva. La cursiva de Fraunces es el acento de los títulos: una o dos palabras, no más. No añadir más adornos.
 
 ## Reglas para que el editor (teots.org/editor) siga funcionando
 
@@ -45,13 +45,13 @@ Todo sale del propio centro. Los colores: cal (paredes), lino (sofás), tinta (e
 
 ## Piezas (clases)
 
-Comunes: `cabecera` con el megamenú `mega` · `portada` con `portada__imagen` > `arco` (el aro lo pone la hoja) · `seccion` (+ `--lino`, `--seguida`) · `cab` · `contacto` · `pie` · `boton` (+ `boton--sol`) · `enlace` · `nota`.
+Comunes: `cabecera` con el megamenú `mega` · `portada` con `portada__imagen` > `arco` (las órbitas las pone la hoja; con `orbitas`, además `satelite--a`, `satelite--b`, `chispa--a`, `chispa--b` y `figcaption`) · `wa-flota` (WhatsApp fijo en el móvil, páginas de alquiler) · `seccion` (+ `--lino`, `--seguida`) · `cab` · `contacto` · `pie` · `boton` (+ `boton--sol`) · `enlace` · `nota`.
 Terapias: `practicas`/`practica` · `filtro-ciudad` · `equipo`/`persona` · `cita` · `mosaico` (si la foto va dentro de un enlace, `<figure><a><img></a><figcaption>`, lleva a su sala).
 Coworking: `ventajas` · `planes`/`plan` · `salas`/`sala` · `comparativa` · `opiniones`/`opinion` · `duo`.
 Salas: `portada--salas` con `puertas`/`puerta` · `estancia` (+ `--inversa`) · `pase-caja` > `pase` · `rasgos`.
 Tarifas: `portada__precios` · `tramos`/`tramo` (+ `--medio`) con `tramo__desde`, `tramo__precio`, `tramo__nota` · `modos` · `partes--tres` · `puertas--tarifas` con `puerta__que` · `aparte` · `opinion--suelta` · `contacto__datos--dos`.
 Perfiles: `portada--perfil` · `perfil__que` · `frase` · `par` (+ `--inversa`, `--arriba`) · `partes` · `partida` · `puntos` · `destacado` · `credenciales` · `sedes` · `relacionados`/`relacionado` · `volver` · `titulo-largo` (un título que es una frase larga).
-Inicio: `portada--inicio` con `amanecer` · `caminos`/`camino` (las dos puertas, con `camino__precio` y `camino__vias`) · `alma` con `alma__rejilla`, `alma__texto`, `alma__mision`, `alma__lado`, `alma__principios` y `alma__voz` · `sitios` con `sitios__vias` · logotipo neutro `docs/diseno/logo-espacio-teots.png`.
+Inicio: `portada--inicio` con `amanecer` · `caminos`/`camino` (las dos puertas, con `camino__precio` y `camino__vias`) · `alma` con `alma__rejilla`, `alma__texto`, `alma__mision`, `alma__lado`, `alma__principios` y `alma__voz` · `voces`/`voz` con `voz__quien` (reseñas con la cara de quien las firma) · `proxima` · `sitios` con `sitios__vias` · logotipo neutro `docs/diseno/logo-espacio-teots.png`.
 A Coruña: `planes--tres`. Tarifas de un profesional: `sesiones`/`sesion` con `sesion__dura` y `sesion__precio` · `sitios-linea`. Textos legales: `portada--texto` · `legal` con `datos`.
 Actividades: `par` para lo que está en marcha · `libre` con `libre__puerta` y `libre__precio`. En reserva, sin usar: `proxima` · `citas` con `cita__clases` · `propuestas`/`propuesta` con `propuesta__puerta`, `propuesta__foto`, `propuesta__guia`, `propuesta__quien`, `propuesta__cuando`, `propuesta__texto` y `propuesta__vias` (ver «La página de Actividades»).
 
@@ -65,7 +65,7 @@ La cabecera de todas las páginas lleva el mismo menú: «Terapias» (enlaces y 
 - Cada profesional lleva `data-perfil`. Para que el menú deje de enseñar a quien esté en `false`, todas las páginas cargan ya `perfiles/activos.js` antes de `teots.js` (el script lo añade donde falte).
 - Piezas: `mega` · `mega__boton` con `mega__rayas` · `mega__lista` · `mega__panel` > `mega__dentro` · `mega__guia` con `mega__titulo` y `mega__enlaces` · `mega__gente` · `mega__puertas` · `mega__nombre` · `mega__que` · `mega__pie` · `mega__suelto` · `mega__redes` con `mega__telefono`. Fotos de las puertas: `menu-*.webp` (en `fotos.py`). Los retratos son los `retrato-*.webp` de Terapias.
 - Al dar de alta a un profesional: añadirlo en `GENTE` (y en Terapias y en `activos.js`) y volver a estampar.
-- Las páginas enlazan `teots.css?v=6` y `teots.js?v=5` (v=4 hasta la página de Actividades; la hoja pasó a v=6 con «El alma y el amanecer»). Si un cambio de la hoja o del script necesita que el HTML vaya a juego, subir ese número en todas.
+- Las páginas enlazan `teots.css?v=7` y `teots.js?v=5` (v=4 hasta la página de Actividades; la hoja pasó a v=6 con «El alma y el amanecer» y a v=7 con las órbitas). Si un cambio de la hoja o del script necesita que el HTML vaya a juego, subir ese número en todas.
 - Comprobado el 15-12 con Playwright: ratón, clic, teclado, móvil y sin JavaScript (29 pruebas), y las 19 páginas sin desbordes ni errores en móvil, tableta y ordenador. Repetido ese mismo día con «Actividades» en el menú y 20 páginas: las 29 pruebas pasan y la cabecera cabe desde 861 px.
 
 ## La página de Actividades (15-12-2026, corregida el 16-12)
@@ -99,7 +99,7 @@ Encargo de Mannu: de la revisión de diseño que le hizo Blanca, coger lo que co
 
 Qué cambió
 - **El amanecer sale una sola vez, en Inicio** (`portada--inicio`). Antes estaba en 17 portadas. Los rayos son más finos (1,5 px), de un oro más callado (`--rayo`), con una ligera irregularidad de trazo a mano, y caben enteros: llegan como mucho a un 30 % del ancho del arco y la hoja les reserva ese aire arriba y a los lados. Antes los cortaba la cabecera y el borde de la pantalla, y en móvil tocaban los botones. Se generan con `scripts/nuevo/amanecer.py`.
-- **Las demás portadas llevan un aro fino** alrededor del arco (`.portada__imagen::before`), el mismo gesto que el aro de los retratos en círculo. Su `<svg class="amanecer">` sigue en el HTML, sin enseñarse: solo se cambió la hoja. Para devolver los rayos a todas las portadas basta deshacer este cambio de `teots.css`.
+- *(Sustituido el 16-12-2026 por las órbitas, ver más abajo.)* ~~Las demás portadas llevan un aro fino alrededor del arco.~~
 - **Cursiva de Fraunces** (`letras/fraunces-suave-cursiva.woff2`, mismo carácter suave y mismos pesos que la redonda; sale de Fontsource, licencia OFL). Se usa con `<em>` dentro de un título: «Un lugar para *crecer, compartir y crear*», «…el desarrollo de *la conciencia*», «…terapias *en Lugo*», «…terapias *en A Coruña*», «El precio lo hablamos *contigo*». Esas cinco páginas la precargan en el `<head>`.
 - **Banda «La esencia del alma»** en Inicio (`#alma`), entre las dos puertas y El espacio. Color del pasillo y solo letra (sin foto, para que no se confunda con Contacto). Dice qué significa Teots, su misión, sus cuatro principios y una frase de una reseña.
 - **El mosaico de Inicio** lleva cada foto a su sala (`salas/#nido`, etc.; A Coruña a `coworking/coruna/#salas`).
@@ -145,11 +145,38 @@ No se hizo, y por qué:
 - Borrar los restos de WordPress (`docs/wp-content` pesa 51 MB, con las fotos en uso dentro) y la versión en gallego: sin empezar.
 - Si GitHub Pages fuerza HTTPS: no se pudo consultar desde aquí.
 
+## Órbitas, sliders y lo que quedaba (16-12-2026 · Claude Opus 5.5)
+
+Encargo de Mannu: «el aro no me acaba de convencer… tipo diseño de la enciclopedia de APDER me gusta. También ordena bien las fotos del slider», y hacer lo que quedaba de la lista del 15-12.
+
+Portadas
+- Fuera el aro del 15-12. Las portadas con foto (todas menos Inicio y Salas) llevan ahora la composición de la portada de la Enciclopedia de APDER (`apder.org/enciclopedia/`, `.e-orbitas`), adaptada al arco: un aro pegado al arco (su `box-shadow`), una órbita fina y otra de puntos, las dos abiertas por abajo, como un umbral.
+- En Actividades, las fotos pequeñas son la clase de yoga de Barbara Carbajal y la Sala Amanecer (nada de propuestas que hoy no están en marcha).
+- Terapias, Alquiler de Lugo, Tarifas, A Coruña y Actividades: `<figure class="portada__imagen orbitas">` con la foto grande de siempre, dos fotos pequeñas en círculo (`satelite--a` arriba a la derecha, `satelite--b` abajo a la izquierda), dos destellos (`chispa`) y un pie en cursiva que nombra las tres fotos. Las fotos pequeñas son `satelite-*.webp` (cuadradas, en `fotos.py`). Para cambiar una: añadirla allí y rehacer solo esas con `python3 -I scripts/nuevo/fotos.py docs docs/diseno/fotos satelite-`.
+- Perfiles y tarifas de Manuel: el retrato en el arco con sus órbitas, sin fotos pequeñas. Se quitó de esas 11 páginas el `<svg class="amanecer">`, que ya no se enseñaba.
+- Antes de las órbitas se probó un abanico de fotos como el de la Biblioteca de APDER; Mannu aclaró que quería la Enciclopedia y se cambió antes de publicar.
+
+Sliders (los pases de fotos de Salas y de A Coruña)
+- Primero la foto que coincide con la puerta de la sala (la de arriba de la página), después las vistas amplias y al final los detalles; las fotos casi iguales, separadas.
+- Esencia: 4, 1, 2, 6, 5, 3. Amanecer: 4, 2, 1, 5, 6, 3. Nido: 3, 2, 1, 4. A Coruña: 1, 4, 3, 2. Umbral y Éter ya estaban bien. Los números son los de los archivos (`esencia-4.webp`…); solo cambia el orden en el HTML.
+
+Lo que quedaba de la lista
+- Profesionales, en el móvil: cada tarjeta enseña solo sus dos primeros iconos (teléfono y WhatsApp; Elisabet, que no tiene WhatsApp, teléfono e Instagram), a 44 px. Las demás redes siguen en el ordenador y en cada perfil (solo el Facebook de Manuel no está en su perfil).
+- WhatsApp con el mensaje ya escrito: botón «Escríbenos por WhatsApp» en el contacto de Alquiler de Lugo, A Coruña y Salas (en Salas, «Ver tarifas» pasa a botón secundario), y el icono de WhatsApp de esos contactos y del de Tarifas abre ya con el saludo. En el móvil, esas cuatro páginas llevan además un botón redondo fijo abajo a la derecha (`wa-flota`), que se esconde con el menú abierto.
+- Inicio: la línea «En marcha: clases de yoga con Barbara Carbajal» bajo los botones de la portada (pieza `proxima`, sin fecha). Primero decía «Lo próximo: meditación, el jueves…»; se cambió al mezclar con la regla «No pongas nada que no sea real de momento».
+- Inicio: banda «Quienes trabajan aquí» (`#voces`) entre «La esencia del alma» y «El espacio», con tres reseñas de Google que ya estaban en Alquiler (Lucía M., Hayat L. y Roberto L., recortadas con puntos suspensivos y «cómo» corregido a «como»), su retrato y su perfil. **Se da por hecho que son Lucía Martínez, Hayat Lanouar y Roberto Liñares**: si no, quitar las caras y los enlaces. Cada reseña lleva `data-perfil`: si el perfil se apaga, se oculta.
+- Sin hacer: la sección «Comunidad», que necesita fotos de encuentros.
+
+Comprobado (servidor local y Playwright, solo Chromium)
+- Las 20 páginas en once anchos (320 a 1920 px): sin desbordes, sin errores de consola, sin archivos que falten.
+- 1.300 enlaces y recursos internos sin roturas; una cabecera y un pie por página; todas las fotos con `alt`, `width` y `height`.
+- Visto con capturas: las cinco portadas con órbitas y un perfil, en ordenador y en móvil; Inicio entero; tarjetas de profesionales y botón de WhatsApp en móvil.
+
 ## El molde de perfil
 
 `docs/manuel-lameiro/index.html` es el molde de los otros nueve perfiles (los nueve están ya hechos con él). Lleva comentarios `<!-- 1 … 9 -->` con sus bloques:
 
-1. Portada: nombre, práctica, dos acciones y retrato en el arco, con su aro. (El `<svg class="amanecer">` sigue escrito en los perfiles, pero desde el 15-12-2026 la hoja ya no lo enseña fuera de Inicio; en un perfil nuevo no hace falta ponerlo.)
+1. Portada: nombre, práctica, dos acciones y retrato en el arco; las órbitas las pone la hoja. Sin `<svg class="amanecer">` (se quitó de los perfiles el 16-12-2026).
 2. Frase sobre la foto de naturaleza de cada profesional (la que tenía de fondo en la versión anterior).
 3. La práctica, con una foto. 4. Cómo trabaja. 5. En qué puede ayudar. 6. Quién es, con segunda foto.
 7. Cita: teléfono, redes y dónde atiende. 8. Opiniones. 9. Otras propuestas y «Volver».
@@ -220,8 +247,8 @@ Perfil de Mari Alves (3-12-2026, encargo de Mannu: «lee ese audio y mensajes y 
 
 - (15-12) Mannu tiene que leer la banda «La esencia del alma» de Inicio y decir si la redacción y los cuatro principios se quedan así.
 - (15-12) Fotos nuevas, que no puede hacer ninguna IA: el pasillo de la portada (ordenado, con luz cálida, en vertical y a más de 1600 px de ancho), dos o tres escenas con personas que den permiso, y retratos de los profesionales con la misma luz y sin el logotipo encima.
-- (15-12) Tarjetas de Profesionales en móvil: con cinco iconos cada uno mide 32 px. Dejar teléfono y WhatsApp a 44 px y llevar el resto al perfil.
-- (15-12) Cuando Mannu confirme que le gustan las portadas sin rayos: borrar de las 16 páginas interiores el `<svg class="amanecer">`, que ya no se enseña.
+- (16-12) Mannu tiene que mirar las órbitas y los tres pies de foto, y confirmar que las reseñas de Inicio son de Lucía Martínez, Hayat Lanouar y Roberto Liñares.
+- (16-12) Sección «Comunidad» en Inicio, cuando haya fotos de encuentros y talleres.
 - Mannu tiene que decir: si «169 €» y «9 €» llevan IVA, y si en A Coruña la tarjeta «Sala completa» (169 €) se enseña en todos los tamaños o se quita (hoy solo se ve en tableta).
 - Logo: Mannu quiere «COWORKING» en lugar de «RENT» en toda la web (`wp-content/uploads/2025/06/Logo_Rent-Marron.png` y sus textos alternativos «Espacio Teots Rent»). Aplazado por él el 1-12-2026.
 - Sala Amanecer: «dos áreas separadas por un blindaje». Parece una errata (¿biombo?).

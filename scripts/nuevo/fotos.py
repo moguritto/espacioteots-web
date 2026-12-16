@@ -1,5 +1,6 @@
 # Derivadas ligeras (WebP) de las fotos que usa el diseño nuevo.
-# uso: python3 -I fotos.py DOCS SALIDA
+# uso: python3 -I fotos.py DOCS SALIDA [PREFIJO]
+#      con PREFIJO solo rehace las fotos cuyo nombre empieza así (p. ej. satelite-), sin tocar las demás
 import sys,os
 from PIL import Image,ImageOps
 D,OUT=sys.argv[1],sys.argv[2]
@@ -127,8 +128,22 @@ F.update({
  'actividades-retiro':  ('perfiles/img/elisabet-mariposas.webp',580,725,.82,.5),
  'actividades-pareja':  (U+'2026/06/Picture1.png',580,725,.25,.5),
 })
+# --- Órbitas de las portadas (16-12-2026): las fotos pequeñas que acompañan al arco, como en la Enciclopedia de APDER.
+#     Cuadradas, porque se ven en círculo. La foto grande de cada portada es la que ya había.
+F.update({
+ 'satelite-yoga':          (U+'2023/12/yoga_66444438_430805184186950_5591972229270689879_n.jpg',320,320,.3,.5),
+ 'satelite-masaje':        (U+'2023/11/Group-18.png',320,320,.5,.45),
+ 'satelite-nido':          (U+'2025/06/SalaNido-03-1.jpg',320,320,.45,.6),
+ 'satelite-umbral':        (U+'2025/06/SalaUmbral-02-1.jpg',320,320,.68,.55),
+ 'satelite-amanecer':      (U+'2025/06/SalaAmanecer-02-1.jpg',320,320,.5,.5),
+ 'satelite-coruna':        (U+'2025/06/Unidad2.jpg',320,320,.3,.5),
+ 'satelite-coruna-ventana':(U+'2025/06/Unidad41ok.png',320,320,.72,.5),
+ 'satelite-barbara-yoga':  (U+'2026/02/Barbara-Carbajal-3-1.jpeg',320,320,.5,.42),
+})
+SOLO=sys.argv[3] if len(sys.argv)>3 else ''
 tot=0
 for name,v in F.items():
+    if SOLO and not name.startswith(SOLO): continue
     src,w,h,fx,fy=v[:5]; z=v[5] if len(v)>5 else 1   # sexto valor, opcional: parte de la foto que se aprovecha (menos de 1 acerca)
     im=Image.open(os.path.join(D,src)); im=ImageOps.exif_transpose(im).convert('RGBA')
     fondo=Image.new('RGBA',im.size,(255,255,255,255)); fondo.alpha_composite(im); im=fondo.convert('RGB')   # lo transparente, sobre blanco
