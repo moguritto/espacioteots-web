@@ -4,7 +4,7 @@ Copia **calcada** de espacioteots.org (26/10/2026): es la web original de WordPr
 
 - Dirección de prueba: https://moguritto.github.io/espacioteots-web/
 - La web está en la carpeta **`docs/`**. Cada página es un `index.html` dentro de una carpeta con el mismo nombre que su dirección (por ejemplo, `docs/aviso-legal/index.html` es `/aviso-legal/`).
-- Estilos, letras, fotos y vídeo están en `docs/wp-content/` y `docs/wp-includes/` (como en WordPress). No hace falta tocarlos.
+- El diseño (hoja de estilo, letras, iconos y fotos ligeras) está en `docs/diseno/`. De WordPress solo quedan las fotos originales, en `docs/wp-content/uploads/`; el resto (plugins, temas, `wp-includes`, letras de Elementor y un vídeo sin uso) se quitó el 16-12-2026 y sigue en el historial de git (commit 385b0aa).
 
 ## Cambiar un texto
 

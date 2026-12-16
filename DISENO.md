@@ -1,6 +1,6 @@
 # Diseño nuevo de espacioteots.org
 
-Estado a 15 de diciembre de 2026 (último cambio: «Órbitas, sliders y lo que quedaba», 16-12, más abajo). Lo lee cualquier IA o persona antes de tocar una página nueva.
+Estado a 16 de diciembre de 2026 (últimos cambios: «Órbitas, sliders y lo que quedaba» y la segunda tanda de «Mejoras del 16-12-2026», más abajo). Lo lee cualquier IA o persona antes de tocar una página nueva.
 
 ## Qué hay
 
@@ -142,8 +142,14 @@ No se hizo, y por qué:
 - Analítica sin cookies: hace falta abrir una cuenta; lo decide Mannu.
 - Logo «COWORKING»: hace falta el archivo original o saber la tipografía de «RENT».
 - Fotos de más resolución, reseña propia de A Coruña, duración de la sesión de Mari Alves y cómo escribe su apellido María: dependen de otras personas.
-- Borrar los restos de WordPress (`docs/wp-content` pesa 51 MB, con las fotos en uso dentro) y la versión en gallego: sin empezar.
-- Si GitHub Pages fuerza HTTPS: no se pudo consultar desde aquí.
+- Versión en gallego: sin empezar; antes hay que saber si Mannu la quiere y quién revisa el gallego.
+
+Segunda tanda, el mismo día (publicada después de «Órbitas, sliders y lo que quedaba», que está más abajo):
+- **Restos de WordPress, fuera** (commit `385b0aa`): 329 archivos y 30 MB. Se quitaron `docs/wp-includes`, `docs/wp-content/plugins`, `docs/wp-content/themes`, las letras de Google que guardaba Elementor (`uploads/elementor/google-fonts`) y un vídeo de 18 MB que no enlazaba ninguna página (un fragmento de la película «Human», de Yann Arthus-Bertrand). Se quedan todas las fotos de `docs/wp-content/uploads`. `docs` pasa de 60 a 31 MB. Comprobado antes y después con las 21 páginas en móvil y ordenador, también con las órbitas ya puestas: 634 recursos pedidos, ningún fallo, nada de otros dominios. Para deshacerlo: `git revert 385b0aa`.
+- **HTTPS, comprobado: no está forzado.** `http://espacioteots.org/` responde 200 por HTTP, sin redirigir (una web de GitHub Pages con la opción puesta responde 301 a `https://`); y `http://www.espacioteots.org/` redirige a `http://`. El certificado funciona (`https://` responde bien). Falta marcar «Enforce HTTPS» en GitHub › Settings › Pages del repositorio. Es un ajuste de la cuenta: lo hace Mannu o lo autoriza.
+- Visto de paso, sin tocar: en la banda de contacto de Alquiler, A Coruña, Tarifas, Salas y Terapias el icono de Facebook lleva a `facebook.com/teotsorg`, y el del pie a `facebook.com/espacioteots`. Preguntar a Mannu cuál quiere ahí.
+- Analítica: las dos opciones sin cookies miradas el 16-12 son GoatCounter y Cloudflare Web Analytics. Cualquiera carga un guion de otra empresa al abrir la página, así que al ponerla hay que volver a cambiar la frase de la Política de Privacidad.
+- Propuesta de palabras para Hayat y Rocío, entregada a Mannu en el chat (no aplicada): «acompañamiento nutricional» en lugar de «tratamiento de las patologías», la lista de enfermedades como «acompaño a personas con…» junto a su tratamiento médico, y otro nombre para «cirugía astral».
 
 ## Órbitas, sliders y lo que quedaba (16-12-2026 · Claude Opus 5.5)
 
